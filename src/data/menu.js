@@ -6,6 +6,76 @@ export const marca = {
   nome: 'Crunch!',
   slogan: 'Toda mordida tem som.',
   selo: 'Aprovado pela Autoridade do Sabor',
+  aviso: 'A Crunch! é uma hamburgueria fictícia, criada para um projeto de portfólio.',
+}
+
+// Textos de interface e das seções. Aprovados pelo Pedro.
+export const textos = {
+  pularParaConteudo: 'Pular para o conteúdo',
+  navegacao: {
+    rotulo: 'Navegação principal',
+    links: [
+      { href: '#colecao', texto: 'Coleção' },
+      { href: '#linhas', texto: 'Cardápio' },
+      { href: '#sobre', texto: 'Sobre' },
+      { href: '#onde-estamos', texto: 'Onde estamos' },
+    ],
+  },
+  carrinho: {
+    botao: 'Carrinho',
+    itens: (n) => (n === 1 ? '1 item' : `${n} itens`),
+  },
+  hero: {
+    cta: 'Ver a coleção',
+  },
+  colecao: {
+    titulo: 'A Coleção',
+    intro: 'Quatro revistas, quatro personagens, quatro molhos secretos. Escolha a sua edição.',
+    linhaDe: (estilo) => `Linha ${estilo}`,
+  },
+  linha: {
+    personagem: 'Personagem',
+    molho: 'Molho secreto',
+    lanches: 'Lanches',
+  },
+  adicionar: 'Adicionar',
+  adicionarRotulo: (nome) => `Adicionar ${nome} ao pedido`,
+  extras: {
+    titulo: 'Extras',
+    intro: 'Para acompanhar qualquer revista.',
+  },
+  sobre: {
+    titulo: 'A origem secreta',
+    // Cada item é um requadro da HQ.
+    requadros: [
+      'Numa esquina esquecida da cidade, uma chapa velha chiava sozinha.',
+      'Toda noite, o chapeiro desenhava os pedidos em vez de anotar.',
+      'Cada lanche virou um personagem. Cada personagem ganhou um molho secreto.',
+      'Hoje são quatro revistas e uma única regra: toda mordida tem som.',
+    ],
+  },
+  ondeEstamos: {
+    titulo: 'Onde estamos',
+    enderecoTitulo: 'Endereço',
+    horariosTitulo: 'Horários',
+    contatoTitulo: 'Pedidos',
+  },
+  rodape: {
+    rotuloRedes: 'Redes sociais',
+  },
+}
+
+// PENDENTE: cidade/UF e número do WhatsApp (Pedro fornece).
+export const local = {
+  endereco: ['Rua das Onomatopeias, 7', 'Centro — Cidade/UF'],
+  horarios: [
+    { dias: 'Terça a domingo', horas: '18h às 23h30' },
+    { dias: 'Segunda', horas: 'fechado' },
+  ],
+  whatsapp: {
+    numero: '', // só dígitos, com DDI e DDD (ex.: 55119...). Número só para testes.
+    texto: 'WhatsApp a definir',
+  },
 }
 
 export const linhas = [
