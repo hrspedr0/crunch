@@ -7,7 +7,7 @@
 - Conceito: cada linha do cardápio é uma "revista" com personagem, balão, paleta e molho secreto próprios. O hambúrguer é sempre o que está "iluminado".
 
 ## Stack
-- React + Vite. CSS puro com variáveis (CSS Modules ou um arquivo por seção). Sem Tailwind, UI kits ou libs de animação sem pedir antes.
+- React + Vite. CSS puro com variáveis: um arquivo CSS por componente/seção, ao lado do JSX (`Hero.jsx` + `Hero.css`), importado pelo próprio componente. Estilos globais só em `src/styles` (tokens, temas, texturas, base). Sem Tailwind, UI kits ou libs de animação sem pedir antes.
 - Estado do carrinho: Context + useReducer, persistido em localStorage.
 - Envio do pedido: link `https://wa.me/<número>?text=<mensagem codificada>`. Nada é enviado a servidor.
 - Deploy: Vercel ou Netlify.
@@ -18,13 +18,15 @@ crunch/
 ├── public/
 │   ├── logos/        # SVG/PNG transparentes (oficial + 4 linhas + ícone)
 │   ├── capas/        # capas das 4 revistas em WebP
+│   ├── hero/         # cena noir do hero (desktop 16:9 e mobile 9:16) em WebP
 │   └── fontes/       # woff2 licenciadas
+├── scripts/          # utilitários de imagem em Node (recorte-logo.mjs)
 ├── src/
-│   ├── components/   # Header, CartDrawer, BurgerCard, Balao, Selo...
-│   ├── sections/     # Hero, Colecao, Linha, Sobre, OndeEstamos, Footer
+│   ├── components/   # Header, CartDrawer, BurgerCard, Balao, Selo... (cada um com seu .css)
+│   ├── sections/     # Hero, Colecao, Linha, Sobre, OndeEstamos, Footer (cada uma com seu .css)
 │   ├── context/      # CartContext.jsx
 │   ├── data/         # menu.js (linhas, molhos, lanches, preços)
-│   ├── styles/       # tokens.css, textures.css, temas por linha
+│   ├── styles/       # globais: tokens.css, temas.css, textures.css, base.css, fontes.css
 │   └── App.jsx
 ├── CLAUDE.md
 └── PLAN.md
@@ -47,7 +49,7 @@ crunch/
 - Trabalhar um degrau do PLAN.md por vez; não adiantar degraus.
 - HTML semântico; contraste mínimo 4,5:1; alt em imagens com conteúdo; foco visível.
 - Respeitar `prefers-reduced-motion` em toda animação.
-- Imagens em WebP com width/height e lazy loading abaixo da dobra.
+- Imagens em WebP com width/height e lazy loading abaixo da dobra. Gerar com `npm run webp` (JPG → WebP em capas, logos e hero) e `npm run logo:recorte` (logo oficial com fundo transparente, provisório até o SVG).
 - Conteúdo (lanches, preços, textos) só em `src/data/menu.js`, nunca fixo nos componentes.
 - Não usar personagens, logos ou selos reais de terceiros (Comics Code, editoras etc.).
 - Não criar arquivos fora da estrutura acima sem perguntar.

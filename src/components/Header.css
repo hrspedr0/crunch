@@ -1,0 +1,184 @@
+/* Cabeçalho fixo: faixa de nanquim (tema noir só para o foco em mostarda).
+   Celular: logo · menu · carrinho; o menu abre uma lista sob a faixa.
+   A partir de 48rem a lista fica sempre à mostra e o botão Menu some. */
+
+.cabecalho {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  height: var(--altura-cabecalho);
+  padding-inline: var(--esp-3);
+  border-bottom: var(--traco) solid var(--nanquim);
+  background-color: var(--nanquim);
+  color: var(--creme); /* 15,4:1 */
+}
+
+.cabecalho__logo {
+  flex: none;
+  display: block;
+  width: 3.5rem;
+}
+
+.cabecalho__logo[data-escondido='true'] {
+  visibility: hidden;
+}
+
+/* Empurra menu e carrinho para a direita no celular. */
+.cabecalho__nav {
+  margin-inline-start: auto;
+}
+
+.cabecalho__menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  padding: var(--esp-2) var(--esp-3) var(--esp-2) var(--esp-2);
+  border: var(--traco-fino) solid var(--creme);
+  border-radius: var(--raio);
+  background: none;
+  color: inherit;
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Três traços (fechado) que viram um X (aberto). */
+.cabecalho__menu-icone {
+  position: relative;
+  width: 1.125rem;
+  height: 2px;
+  background-color: currentColor;
+}
+
+.cabecalho__menu-icone::before,
+.cabecalho__menu-icone::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+}
+
+.cabecalho__menu-icone::before {
+  top: -6px;
+}
+
+.cabecalho__menu-icone::after {
+  top: 6px;
+}
+
+.cabecalho__menu[aria-expanded='true'] .cabecalho__menu-icone {
+  background-color: transparent;
+}
+
+.cabecalho__menu[aria-expanded='true'] .cabecalho__menu-icone::before {
+  top: 0;
+  rotate: 45deg;
+}
+
+.cabecalho__menu[aria-expanded='true'] .cabecalho__menu-icone::after {
+  top: 0;
+  rotate: -45deg;
+}
+
+.cabecalho__lista {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cabecalho__nav[data-aberto='true'] .cabecalho__lista {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+  padding: var(--esp-2) var(--esp-3) var(--esp-4);
+  border-bottom: var(--traco) solid var(--nanquim);
+  background-color: var(--nanquim);
+  box-shadow: 0 6px 0 rgb(20 20 20 / 0.35);
+}
+
+.cabecalho__lista a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: var(--esp-2);
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-g);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.cabecalho__lista li + li {
+  border-top: 1px solid rgb(244 234 213 / 0.2);
+}
+
+/* Clicável = mostarda: o sublinhado aparece ao passar o mouse. */
+.cabecalho__lista a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--mostarda);
+  text-decoration-thickness: 3px;
+}
+
+.cabecalho__carrinho {
+  flex: none;
+  min-height: 44px;
+  padding: var(--esp-1) var(--esp-2) var(--esp-1) var(--esp-3);
+  font-size: var(--texto-p);
+}
+
+.cabecalho__contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: var(--esp-1);
+  border: var(--traco-fino) solid var(--nanquim);
+  border-radius: 999px;
+  background-color: var(--mostarda);
+  color: var(--nanquim); /* 10,1:1 */
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+@media (min-width: 48rem) {
+  .cabecalho {
+    gap: var(--esp-5);
+    padding-inline: var(--esp-5);
+  }
+
+  .cabecalho__logo {
+    width: 5.25rem;
+  }
+
+  .cabecalho__menu {
+    display: none;
+  }
+
+  .cabecalho__lista,
+  .cabecalho__nav[data-aberto='true'] .cabecalho__lista {
+    position: static;
+    display: flex;
+    gap: var(--esp-2);
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .cabecalho__lista li + li {
+    border: 0;
+  }
+
+  .cabecalho__lista a {
+    min-height: 44px;
+    font-size: var(--texto-p);
+  }
+}

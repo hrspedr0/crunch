@@ -56,4 +56,13 @@
   --sombra-p: 3px 3px 0 var(--nanquim);
   --raio: 4px;
   --largura-max: 72rem;
+
+  /* Cabeçalho fixo: a página e as âncoras começam abaixo dele. */
+  --altura-cabecalho: 3.5rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --altura-cabecalho: 4rem;
+  }
 }

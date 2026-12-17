@@ -25,12 +25,12 @@
 ## Conteúdo
 | Conteúdo | Quem fornece | Prazo | Status |
 | --- | --- | --- | --- |
-| Logo oficial + 4 variações em SVG/PNG transparente | Pedro (vetorizar) | — | Parcial — WebP gerados a partir dos JPG (`npm run webp`), ainda sem transparência; falta vetorizar |
+| Logo oficial + 4 variações em SVG/PNG transparente | Pedro (vetorizar) | — | Parcial — WebP gerados a partir dos JPG (`npm run webp`); recorte provisório com fundo transparente só do oficial (`npm run logo:recorte` → `logos/logo-oficial-recorte.webp`, usado no hero e no cabeçalho); falta vetorizar |
 | Ícone reduzido (explosão mordida com "C") | Pedro | — | Pendente |
-| 4 capas finais (textos e selo corrigidos) em WebP | Pedro | — | Parcial — WebP gerados das capas atuais (`npm run webp`), JPG originais mantidos; confirmar se são as finais |
-| Imagem do hero (cena noir com neon) | Pedro (prompt já existe) | — | Pendente |
+| 4 capas finais (textos e selo corrigidos) em WebP | Pedro | — | Parcial — WebP gerados das capas atuais, em uso na banca (noir em P&B; recorte da revista em `menu.js`). Pop e infantil ainda trazem o selo "Comics Code Authority" e a punk um selo parecido (proibido pelo CLAUDE.md); a pop tem texto em inglês. Corrigir antes de publicar |
+| Imagem do hero (cena noir com neon) | Pedro (prompt já existe) | — | Pronto — `public/hero` (desktop 16:9 e mobile 9:16), WebP pelo `npm run webp` |
 | Cardápio: 3 lanches por linha + batatas e refrigerantes, preços fictícios | Pedro + Claude | — | Pronto (`src/data/menu.js`) |
-| Textos: slogan, narrações, "Sobre", descrições dos molhos | Claude (rascunho) → Pedro aprova | — | Pronto (aprovados em `menu.js`) |
+| Textos: slogan, narrações, "Sobre", descrições dos molhos, textos alternativos (hero e capas) | Claude (rascunho) → Pedro aprova | — | Pronto (aprovados em `menu.js`) |
 | Endereço, horários e WhatsApp fictícios | Pedro | — | Parcial — rua, bairro e horários em `menu.js`; faltam cidade/UF e número do WhatsApp (só para testes) |
 | Fotos/ilustrações dos lanches | Pedro (IA) | — | Pendente |
 
@@ -39,13 +39,13 @@
 | --- | --- | --- | --- | --- |
 | 1 | Esqueleto | Vite + React, git init, pastas, seções com HTML semântico e texto real, `menu.js` | Página inteira legível sem CSS; hierarquia h1–h3 faz sentido | Feito (h4 nos itens do cardápio, aprovado) |
 | 2 | Sistema de design | tokens.css, fontes, texturas (papel, retícula), componentes Balao, Selo, BurgerCard | Peças isoladas com cada um dos 4 temas; contraste ok | Feito (styleguide em `/styleguide.html` fica até o Degrau 9; não entra no build) |
-| 3 | Hero + Coleção + Header | Layout mobile-first das seções do topo | Sem rolagem horizontal em 360 px; ok no desktop | Pendente |
+| 3 | Hero + Coleção + Header | Layout mobile-first das seções do topo | Sem rolagem horizontal em 360 px; ok no desktop | Feito (aprovado; capas com a mesma altura na banca; testado em 360, 390, 768, 1280, 1920 e celular deitado) |
 | 4 | As 4 linhas | Seção Linha reutilizável com tema por props; troca de tema ao rolar | As 4 linhas com identidade distinta, mesmo componente | Pendente |
 | 5 | Carrinho → WhatsApp | Context, gaveta, quantidade, observações, persistência, mensagem | Pedido de teste chega formatado no WhatsApp; carrinho sobrevive a recarregar | Pendente |
 | 6 | Sobre, Onde estamos, Footer | Requadros, mapa, selo, política de privacidade | Todas as seções completas | Pendente |
 | 7 | Animações e interações | Onomatopeias no "Adicionar", entrada das capas, neon do hero | Fluido no celular; desligado com reduced-motion | Pendente |
 | 8 | SEO e metadados | Title, description, Open Graph com capa, favicon (ícone C) | Prévia do link certa no WhatsApp | Pendente |
-| 9 | Revisão e corte | Imagens otimizadas, navegadores, remoção do supérfluo (inclusive o styleguide temporário: `styleguide.html`, `src/Styleguide.jsx`, `src/Styleguide.css`) | Lighthouse > 90 no celular | Pendente |
+| 9 | Revisão e corte | Imagens otimizadas (prioridade: hero, que é o LCP), navegadores, remoção do supérfluo (inclusive o styleguide temporário: `styleguide.html`, `src/Styleguide.jsx`, `src/Styleguide.css`) | Lighthouse > 90 no celular | Pendente |
 
 ## Deploy
 - Hospedagem: Vercel ou Netlify (a escolher).
@@ -59,6 +59,6 @@
 - Capa punk: manter fundo amarelo ou regerar puxando para rosa/cinza?
 - Edição Especial (combo crossover): entra nesta versão?
 - Cidade/UF do endereço e número do WhatsApp de testes.
-- JPG originais em `public/` vão junto no deploy: mover para fora de `public/` ou apagar no Degrau 9. Capas WebP ainda em resolução cheia (até 1,1 MB): redimensionar no Degrau 9.
+- JPG originais em `public/` (capas, logos e hero) vão junto no deploy: mover para fora de `public/` ou apagar no Degrau 9. Hero com ~700 KB por imagem (é o LCP): PRIORIDADE no Degrau 9, redimensionar e criar `srcset`. Capas WebP também em resolução cheia (até 1,1 MB): redimensionar em seguida.
 - Hospedagem: Vercel ou Netlify.
 - Opção vegetariana: fora desta versão, a menos que se decida o contrário.

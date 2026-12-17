@@ -1,5 +1,5 @@
-/* Ponto de entrada do sistema de design. Por enquanto só o styleguide importa este
-   arquivo; as seções recebem o estilo a partir do Degrau 3. */
+/* Ponto de entrada do sistema de design (site e styleguide). O CSS de cada seção
+   fica ao lado do componente (sections/*.css, components/*.css). */
 @import './fontes.css';
 @import './tokens.css';
 @import './temas.css';

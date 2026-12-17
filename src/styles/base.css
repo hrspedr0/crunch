@@ -6,8 +6,19 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-top: var(--altura-cabecalho);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
+  overflow-wrap: break-word;
   font-family: var(--fonte-texto);
   font-size: var(--texto-m);
   line-height: var(--altura-linha);
@@ -27,6 +38,11 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+/* width/height no HTML reservam o espaço; a altura real segue a largura. */
+img {
+  height: auto;
 }
 
 h1,
@@ -61,6 +77,31 @@ a {
 :focus-visible {
   outline: 3px solid var(--tema-foco);
   outline-offset: 3px;
+}
+
+/* Espaço do cabeçalho fixo (o #topo é a âncora do logo). */
+.topo {
+  height: var(--altura-cabecalho);
+}
+
+/* "Pular para o conteúdo": só aparece com o foco do teclado. */
+.pular {
+  position: fixed;
+  top: calc(var(--altura-cabecalho) + var(--esp-2)); /* abaixo do cabeçalho: não cobre seus botões */
+  left: var(--esp-2);
+  z-index: 20;
+  padding: var(--esp-2) var(--esp-4);
+  border: var(--traco) solid var(--nanquim);
+  background-color: var(--mostarda);
+  color: var(--nanquim); /* 10,1:1 */
+  font-family: var(--fonte-balao);
+  font-weight: 700;
+  text-transform: uppercase;
+  translate: 0 calc(-100% - var(--altura-cabecalho) - var(--esp-4));
+}
+
+.pular:focus-visible {
+  translate: 0 0;
 }
 
 .sr-only {

@@ -9,6 +9,8 @@ export const marca = {
   selo: 'Aprovado pela Autoridade do Sabor',
   seloAnel: ['Aprovado pela', 'Autoridade do Sabor'], // metade de cima e de baixo do carimbo
   aviso: 'A Crunch! é uma hamburgueria fictícia, criada para um projeto de portfólio.',
+  // PROVISÓRIO: recorte do JPG (`npm run logo:recorte`) até o logo vetorizado chegar.
+  logo: { src: '/logos/logo-oficial-recorte.webp', largura: 1000, altura: 723 },
 }
 
 // Textos de interface e das seções. Aprovados pelo Pedro.
@@ -16,6 +18,7 @@ export const textos = {
   pularParaConteudo: 'Pular para o conteúdo',
   navegacao: {
     rotulo: 'Navegação principal',
+    menu: 'Menu',
     links: [
       { href: '#colecao', texto: 'Coleção' },
       { href: '#linhas', texto: 'Cardápio' },
@@ -29,6 +32,12 @@ export const textos = {
   },
   hero: {
     cta: 'Ver a coleção',
+    imagemAlt:
+      'Esquina da cidade numa noite de chuva. A vitrine da Crunch! é a única luz acesa, e um hambúrguer brilha sob a luminária.',
+    imagens: {
+      desktop: { src: '/hero/hero-desktop.webp', largura: 2576, altura: 1449 },
+      mobile: { src: '/hero/hero-mobile.webp', largura: 1449, altura: 2576 },
+    },
   },
   colecao: {
     titulo: 'A Coleção',
@@ -86,6 +95,15 @@ export const linhas = [
     titulo: 'Prova Nº\u00A07',
     estilo: 'Noir',
     balao: 'sussurro',
+    // Na banca, a capa do noir é a P&B (só o produto em cor).
+    // recorte: a revista dentro da foto, em px da imagem (sem o fundo em volta).
+    capa: {
+      src: '/capas/capa-noir-prova-n7-pb.webp',
+      largura: 1752,
+      altura: 2336,
+      recorte: { x: 108, y: 120, largura: 1528, altura: 2127 },
+      alt: 'Capa em preto e branco de Prova Nº\u00A07: o Detetive Fumaça, de chapéu e sobretudo, segura a garrafa do molho, a única coisa em cor.',
+    },
     personagem: {
       nome: 'Detetive Fumaça',
       descricao: 'Sobretudo, chapéu e poucas palavras. Ele sempre encontra a última pista.',
@@ -121,6 +139,13 @@ export const linhas = [
     titulo: 'Ruiva Pimenta',
     estilo: 'Punk',
     balao: 'grito',
+    capa: {
+      src: '/capas/capa-punk-ruiva-pimenta.webp',
+      largura: 1632,
+      altura: 2476,
+      recorte: { x: 16, y: 20, largura: 1600, altura: 2436 },
+      alt: 'Capa de Ruiva Pimenta: a punk de moicano vermelho salta com a guitarra numa mão e a garrafa do molho Grito na outra.',
+    },
     personagem: {
       nome: 'Ruiva Pimenta',
       descricao: 'Moicano, jaqueta de couro e guitarra nas costas. Ela não fala: grita.',
@@ -156,6 +181,13 @@ export const linhas = [
     titulo: 'Kapow!',
     estilo: 'Pop',
     balao: 'fala',
+    capa: {
+      src: '/capas/capa-pop-kapow.webp',
+      largura: 1752,
+      altura: 2336,
+      recorte: { x: 186, y: 124, largura: 1380, altura: 2109 },
+      alt: 'Capa de As Aventuras de Kapow!: o herói de máscara e capa vermelha ergue a garrafa do molho Kapow!.',
+    },
     personagem: {
       // PENDENTE: herói se chama "Kapow!" (como na capa) ou "Super Cheddar"?
       nome: 'Kapow!',
@@ -192,6 +224,13 @@ export const linhas = [
     titulo: 'As Aventuras de Pipo',
     estilo: 'Infantil',
     balao: 'pensamento',
+    capa: {
+      src: '/capas/capa-infantil-pipo.webp',
+      largura: 1752,
+      altura: 2336,
+      recorte: { x: 207, y: 214, largura: 1314, altura: 1968 },
+      alt: 'Capa de As Aventuras de Pipo: o menino de óculos de aviador abraça a garrafa do molho Nuvem e sonha que voa.',
+    },
     personagem: {
       nome: 'Pipo',
       descricao: 'Oito anos, óculos de aviador e uma toalha de capa. Um dia ele ainda vai voar.',
