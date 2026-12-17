@@ -1,0 +1,138 @@
+/* Base global: reset mínimo, tipografia e controles comuns (botão, preço, foco). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-m);
+  line-height: var(--altura-linha);
+  background-color: var(--tema-fundo);
+  color: var(--tema-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Contêineres de referência para os títulos fluidos (cqi). */
+section,
+article {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: var(--titulo-espaco);
+  text-wrap: balance;
+  overflow-wrap: break-word; /* rede de segurança: só quebra se a palavra não couber */
+  hyphens: none; /* hifenização automática quebrou "co-ração" no H1 */
+}
+
+h1 { font-size: var(--titulo-1); }
+h2 { font-size: var(--titulo-2); }
+h3 { font-size: var(--titulo-3); }
+h4 { font-size: var(--titulo-4); }
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tema-foco);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Onomatopeia: só palavras soltas. */
+.onomatopeia {
+  font-family: var(--fonte-onomatopeia);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* Botão de ação (clicável = ketchup). */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  padding: var(--esp-2) var(--esp-5);
+  border: var(--traco) solid var(--nanquim);
+  border-radius: var(--raio);
+  background-color: var(--ketchup);
+  color: var(--branco); /* 5,0:1 */
+  box-shadow: var(--sombra-p);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-m);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background-color: #b81f1f; /* ketchup escurecido: 6,4:1 com branco */
+}
+
+.botao:active {
+  box-shadow: 0 0 0 var(--nanquim);
+  translate: 3px 3px;
+}
+
+.botao:focus-visible {
+  outline-color: var(--tema-foco);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao {
+    transition: translate 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms;
+  }
+
+  .botao:hover {
+    translate: -1px -1px;
+    box-shadow: 4px 4px 0 var(--nanquim);
+  }
+}
+
+/* Preço (clicável no contexto do card = mostarda). */
+.preco {
+  display: inline-block;
+  padding: var(--esp-1) var(--esp-3);
+  border: var(--traco-fino) solid var(--nanquim);
+  background-color: var(--mostarda);
+  color: var(--nanquim); /* 10,1:1 */
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-g);
+  line-height: 1.2;
+  rotate: -2deg;
+}

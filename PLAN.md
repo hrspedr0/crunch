@@ -38,14 +38,14 @@
 | # | Degrau | O que entra | Pronto quando | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Esqueleto | Vite + React, git init, pastas, seções com HTML semântico e texto real, `menu.js` | Página inteira legível sem CSS; hierarquia h1–h3 faz sentido | Feito (h4 nos itens do cardápio, aprovado) |
-| 2 | Sistema de design | tokens.css, fontes, texturas (papel, retícula), componentes Balao, Selo, BurgerCard | Peças isoladas com cada um dos 4 temas; contraste ok | Pendente |
+| 2 | Sistema de design | tokens.css, fontes, texturas (papel, retícula), componentes Balao, Selo, BurgerCard | Peças isoladas com cada um dos 4 temas; contraste ok | Feito (styleguide em `/styleguide.html` fica até o Degrau 9; não entra no build) |
 | 3 | Hero + Coleção + Header | Layout mobile-first das seções do topo | Sem rolagem horizontal em 360 px; ok no desktop | Pendente |
 | 4 | As 4 linhas | Seção Linha reutilizável com tema por props; troca de tema ao rolar | As 4 linhas com identidade distinta, mesmo componente | Pendente |
 | 5 | Carrinho → WhatsApp | Context, gaveta, quantidade, observações, persistência, mensagem | Pedido de teste chega formatado no WhatsApp; carrinho sobrevive a recarregar | Pendente |
 | 6 | Sobre, Onde estamos, Footer | Requadros, mapa, selo, política de privacidade | Todas as seções completas | Pendente |
 | 7 | Animações e interações | Onomatopeias no "Adicionar", entrada das capas, neon do hero | Fluido no celular; desligado com reduced-motion | Pendente |
 | 8 | SEO e metadados | Title, description, Open Graph com capa, favicon (ícone C) | Prévia do link certa no WhatsApp | Pendente |
-| 9 | Revisão e corte | Imagens otimizadas, navegadores, remoção do supérfluo | Lighthouse > 90 no celular | Pendente |
+| 9 | Revisão e corte | Imagens otimizadas, navegadores, remoção do supérfluo (inclusive o styleguide temporário: `styleguide.html`, `src/Styleguide.jsx`, `src/Styleguide.css`) | Lighthouse > 90 no celular | Pendente |
 
 ## Deploy
 - Hospedagem: Vercel ou Netlify (a escolher).
@@ -54,7 +54,7 @@
 - LGPD: dados do pedido não são armazenados nem enviados a servidor; só vão na mensagem do WhatsApp. Registrar isso na política de privacidade.
 
 ## Pendências
-- Licenças de webfont (Eagle, Tim Sale, Century Expanded, Fink Gothic) — se não houver, definir alternativas livres no Degrau 2 e testar acentos (ç, ã, õ).
+- Licenças de webfont (Eagle, Tim Sale, Century Expanded, Fink Gothic): sem licença. Resolvido: alternativas livres (OFL) em `public/fontes`, registradas no CLAUDE.md (Bowlby One escolhida para títulos; Anton descartada). Styleguide mantido até o Degrau 9 como referência.
 - Nome do herói pop: "Kapow!" (mesmo nome do molho) ou "Super Cheddar"?
 - Capa punk: manter fundo amarelo ou regerar puxando para rosa/cinza?
 - Edição Especial (combo crossover): entra nesta versão?

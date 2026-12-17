@@ -1,0 +1,10 @@
+/* Ponto de entrada do sistema de design. Por enquanto só o styleguide importa este
+   arquivo; as seções recebem o estilo a partir do Degrau 3. */
+@import './fontes.css';
+@import './tokens.css';
+@import './temas.css';
+@import './base.css';
+@import './textures.css';
+@import '../components/Balao.css';
+@import '../components/Selo.css';
+@import '../components/BurgerCard.css';

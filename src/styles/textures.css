@@ -1,0 +1,80 @@
+/* Texturas só em CSS. Regra: nunca atrás de texto pequeno — use em faixas,
+   fundos de seção com texto sobre superfície lisa, ou em títulos grandes. */
+
+/* Papel: grão leve sobre a cor de fundo atual. */
+.textura-papel {
+  background-image:
+    radial-gradient(rgb(20 20 20 / 0.05) 1px, transparent 1.2px),
+    radial-gradient(rgb(20 20 20 / 0.035) 1px, transparent 1.2px),
+    linear-gradient(100deg, rgb(255 255 255 / 0.12), transparent 40%, rgb(20 20 20 / 0.04));
+  background-size: 7px 7px, 11px 11px, 100% 100%;
+  background-position: 0 0, 3px 5px, 0 0;
+}
+
+/* Retícula: pontos de meio-tom. Ajuste --reticula-cor, --reticula-passo, --reticula-ponto. */
+.textura-reticula {
+  --reticula-cor: rgb(20 20 20 / 0.22);
+  --reticula-passo: 10px;
+  --reticula-ponto: 26%;
+  background-image: radial-gradient(
+    circle,
+    var(--reticula-cor) var(--reticula-ponto),
+    transparent calc(var(--reticula-ponto) + 4%)
+  );
+  background-size: var(--reticula-passo) var(--reticula-passo);
+}
+
+/* Retícula CMYK (pop): pontos de tinta CHEIA (sem transparência, para não
+   desbotar as cores), magenta e ciano desencontrados. Sobre o fundo ciano do
+   pop, só o magenta aparece; sobre papel, os dois. */
+.textura-cmyk {
+  background-image:
+    radial-gradient(circle, var(--pop-2) 22%, transparent 24%),
+    radial-gradient(circle, var(--pop-1) 22%, transparent 24%);
+  background-size: 12px 12px, 12px 12px;
+  background-position: 0 0, 6px 6px;
+}
+
+/* Hachura (noir): chuva/sombra diagonal. */
+.textura-hachura {
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgb(244 234 213 / 0.07) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+/* Fotocópia (punk): manchas de toner. */
+.textura-xerox {
+  background-image:
+    radial-gradient(rgb(20 20 20 / 0.18) 0.8px, transparent 1.2px),
+    radial-gradient(ellipse at 20% 30%, rgb(20 20 20 / 0.12), transparent 45%),
+    radial-gradient(ellipse at 80% 70%, rgb(255 255 255 / 0.12), transparent 40%);
+  background-size: 5px 5px, 100% 100%, 100% 100%;
+}
+
+/* Borda rasgada (punk): recortes fixos de até 7 px nos 4 lados (em px, não %, para o
+   rasgo não sumir em peças baixas). clip-path corta box-shadow: se quiser sombra,
+   ponha filter: drop-shadow() num elemento pai. */
+.borda-rasgada {
+  clip-path: polygon(
+    0 3px, 7% 0px, 9% 7px, 10% 7px,
+    12% 0px, 15% 2px, 22% 0px, 30% 1px,
+    44% 7px, 49% 0px, 53% 1px, 67% 0px,
+    71% 2px, 77% 5px, 86% 5px, 100% 1px,
+    calc(100% - 4px) 10%, calc(100% - 4px) 11%, calc(100% - 1px) 29%, calc(100% - 4px) 75%,
+    calc(100% - 4px) 82%, calc(100% - 2px) 100%, 77% calc(100% - 7px), 76% calc(100% - 6px),
+    74% calc(100% - 7px), 72% calc(100% - 2px), 56% calc(100% - 3px), 53% calc(100% - 0px),
+    40% calc(100% - 7px), 31% calc(100% - 7px), 21% calc(100% - 2px), 20% calc(100% - 3px),
+    18% calc(100% - 6px), 10% calc(100% - 0px), 9% calc(100% - 7px), 8% calc(100% - 2px),
+    0 calc(100% - 4px), 3px 92%, 0px 49%, 1px 41%,
+    4px 34%, 1px 26%
+  );
+}
+
+/* Fora de registro: tinta desalinhada em títulos grandes. */
+.fora-de-registro {
+  text-shadow:
+    -0.045em 0.03em 0 var(--tema-registro-1),
+    0.035em -0.02em 0 var(--tema-registro-2);
+}

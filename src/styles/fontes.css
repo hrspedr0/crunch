@@ -1,0 +1,62 @@
+/* Alternativas livres (SIL OFL, Google Fonts) às fontes do CLAUDE.md, hospedadas em /public/fontes.
+   Só o subconjunto latin: cobre ç, ã, õ, ú, º e travessão (conferido na cmap de cada arquivo). */
+
+@font-face {
+  font-family: 'Bowlby One';
+  src: url('/fontes/bowlby-one-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Comic Neue';
+  src: url('/fontes/comic-neue-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Old Standard TT';
+  src: url('/fontes/old-standard-tt-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Old Standard TT';
+  src: url('/fontes/old-standard-tt-400-italico.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Old Standard TT';
+  src: url('/fontes/old-standard-tt-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bangers';
+  src: url('/fontes/bangers-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Só os ordinais º e ª dos títulos: o da Bowlby One fica deformado.
+   Vem da Old Standard TT 700 (º sublinhado), um pouco maior para pesar junto. */
+@font-face {
+  font-family: 'Ordinal Crunch';
+  src: url('/fontes/old-standard-tt-700.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+00AA, U+00BA;
+  size-adjust: 125%;
+}

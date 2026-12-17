@@ -37,7 +37,9 @@ crunch/
 - Pop: #00AEEF / #E6007E (balão de fala oval, retícula CMYK).
 - Infantil: #7EC8E3 / #8FD9A8 (balão de pensamento, nuvem).
 - Vermelho e mostarda marcam SEMPRE o que é clicável (preço, adicionar, pedir).
-- Tipografia: Eagle (títulos), Tim Sale (balões e legendas, só textos curtos), Century Expanded (texto corrido), Fink Gothic (onomatopeias). Logo é imagem.
+- Tipografia (alternativas livres, SIL OFL, woff2 em `public/fontes`, só subconjunto latin): Bowlby One (títulos), Comic Neue 700 em caixa-alta (balões e legendas, só textos curtos), Old Standard TT 400/400 itálico/700 (texto corrido), Bangers (onomatopeias). Logo é imagem.
+  - O º/ª dos títulos vem da Old Standard TT 700 (face "Ordinal Crunch" com `unicode-range`), porque o da Bowlby One deforma.
+  - Bowlby One é larga: títulos usam tamanho fluido pelo contêiner (`clamp()` com `cqi`), nunca pela tela, e nada pode vazar em 360 px.
 - Texturas em CSS (retícula com radial-gradient, papel, fora de registro). Nunca atrás de texto pequeno.
 - Mobile-first; testar em 360 px.
 

@@ -1,0 +1,19 @@
+/* Carimbo: tinta do tema, levemente girado e falhado. */
+.selo {
+  color: var(--tema-selo);
+  rotate: -8deg;
+}
+
+/* Medido na Bowlby One: "AUTORIDADE DO SABOR" = 13,4 em → 154 px a 11,5 px,
+   cabe no arco de baixo (≈ 200 px). */
+.selo__anel {
+  font-family: var(--fonte-titulo);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+}
+
+.selo__centro {
+  font-family: var(--fonte-onomatopeia);
+  font-size: 30px;
+  letter-spacing: 0.04em;
+}

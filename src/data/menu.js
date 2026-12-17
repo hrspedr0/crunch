@@ -1,11 +1,13 @@
 // Cardápio da Crunch! — conteúdo fictício (projeto de portfólio).
 // Todo texto e preço do site vem daqui; nunca fixar nos componentes.
 // Preços em centavos (inteiros) para evitar erro de arredondamento.
+// "Nº\u00A07": espaço não separável, para o número nunca ir sozinho para a linha seguinte.
 
 export const marca = {
   nome: 'Crunch!',
   slogan: 'Toda mordida tem som.',
   selo: 'Aprovado pela Autoridade do Sabor',
+  seloAnel: ['Aprovado pela', 'Autoridade do Sabor'], // metade de cima e de baixo do carimbo
   aviso: 'A Crunch! é uma hamburgueria fictícia, criada para um projeto de portfólio.',
 }
 
@@ -81,7 +83,7 @@ export const local = {
 export const linhas = [
   {
     id: 'noir',
-    titulo: 'Prova Nº 7',
+    titulo: 'Prova Nº\u00A07',
     estilo: 'Noir',
     balao: 'sussurro',
     personagem: {
@@ -89,7 +91,7 @@ export const linhas = [
       descricao: 'Sobretudo, chapéu e poucas palavras. Ele sempre encontra a última pista.',
     },
     molho: {
-      nome: 'Prova Nº 7',
+      nome: 'Prova Nº\u00A07',
       descricao: 'Barbecue escuro e defumado, com toque de café e páprica defumada.',
       frase: 'Sete ingredientes. Nenhuma testemunha.',
     },
@@ -97,19 +99,19 @@ export const linhas = [
       {
         id: 'caso-encerrado',
         nome: 'Caso Encerrado',
-        descricao: 'Blend 180 g, cheddar defumado, bacon, cebola caramelizada no café, Prova Nº 7, pão australiano.',
+        descricao: 'Blend 180 g, cheddar defumado, bacon, cebola caramelizada no café, Prova Nº\u00A07, pão australiano.',
         preco: 4200,
       },
       {
         id: 'alibi',
         nome: 'Álibi',
-        descricao: 'Duplo smash, queijo prato, picles, Prova Nº 7, brioche preto.',
+        descricao: 'Duplo smash, queijo prato, picles, Prova Nº\u00A07, brioche preto.',
         preco: 3800,
       },
       {
         id: 'sem-testemunhas',
         nome: 'Sem Testemunhas',
-        descricao: 'Burger de costela 180 g, provolone, cebola crispy, Prova Nº 7.',
+        descricao: 'Burger de costela 180 g, provolone, cebola crispy, Prova Nº\u00A07.',
         preco: 4600,
       },
     ],
@@ -243,7 +245,7 @@ export const extras = [
       {
         id: 'batata-4-molhos',
         nome: 'Batata dos 4 Molhos',
-        descricao: 'Porção grande com Prova Nº 7, Grito, Kapow! e Nuvem para mergulhar.',
+        descricao: 'Porção grande com Prova Nº\u00A07, Grito, Kapow! e Nuvem para mergulhar.',
         preco: 2900,
       },
     ],

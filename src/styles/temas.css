@@ -1,0 +1,93 @@
+/* Um tema por linha. Cada um só redefine variáveis; os componentes leem --tema-*.
+   Contraste de texto conferido (WCAG): valores entre parênteses. */
+
+:root,
+[data-tema='marca'] {
+  --tema-fundo: var(--creme);
+  --tema-texto: var(--nanquim); /* 15,4:1 */
+  --tema-superficie: var(--creme);
+  --tema-superficie-texto: var(--nanquim);
+  --tema-borda: var(--nanquim);
+  --tema-sombra: var(--nanquim);
+  --tema-acento: var(--nanquim);
+  --tema-balao-fundo: var(--branco);
+  --tema-balao-texto: var(--nanquim);
+  --tema-foco: var(--nanquim);
+  --tema-registro-1: transparent;
+  --tema-registro-2: transparent;
+  --tema-selo: var(--nanquim);
+}
+
+/* Noir: P&B azulado; só o produto (e o que é clicável) tem cor. */
+[data-tema='noir'] {
+  --tema-fundo: var(--noir-1);
+  --tema-texto: var(--creme); /* 14,1:1 */
+  --tema-superficie: var(--noir-2);
+  --tema-superficie-texto: var(--creme); /* 7,6:1 */
+  --tema-borda: var(--creme);
+  --tema-sombra: #05090e;
+  --tema-acento: var(--creme);
+  --tema-balao-fundo: var(--creme);
+  --tema-balao-texto: var(--nanquim);
+  --tema-foco: var(--mostarda); /* 9,3:1 sobre o fundo */
+  --tema-registro-1: transparent;
+  --tema-registro-2: transparent;
+  --tema-selo: var(--creme);
+}
+
+/* Punk: fotocópia cinza, fita rosa, bordas rasgadas. */
+[data-tema='punk'] {
+  --tema-fundo: var(--punk-2);
+  --tema-texto: var(--nanquim); /* 5,3:1 */
+  --tema-superficie: var(--creme);
+  --tema-superficie-texto: var(--nanquim);
+  --tema-borda: var(--nanquim);
+  --tema-sombra: var(--punk-1);
+  --tema-acento: var(--punk-1);
+  --tema-balao-fundo: var(--punk-1);
+  --tema-balao-texto: var(--nanquim); /* 5,3:1 */
+  --tema-foco: var(--nanquim);
+  --tema-registro-1: var(--punk-1);
+  --tema-registro-2: transparent;
+  --tema-selo: var(--nanquim);
+}
+
+/* Pop: retícula CMYK, traço grosso, sombra magenta. */
+[data-tema='pop'] {
+  --tema-fundo: var(--pop-1);
+  --tema-texto: var(--nanquim); /* 7,3:1 */
+  --tema-superficie: var(--branco);
+  --tema-superficie-texto: var(--nanquim);
+  --tema-borda: var(--nanquim);
+  --tema-sombra: var(--pop-2);
+  --tema-acento: var(--pop-2);
+  --tema-balao-fundo: var(--branco);
+  --tema-balao-texto: var(--nanquim);
+  --tema-foco: var(--nanquim);
+  --tema-registro-1: var(--pop-2);
+  --tema-registro-2: var(--branco);
+  --tema-selo: var(--nanquim);
+}
+
+/* Infantil: céu, nuvens, cantos redondos. */
+[data-tema='infantil'] {
+  --tema-fundo: var(--infantil-1);
+  --tema-texto: var(--nanquim); /* 9,9:1 */
+  --tema-superficie: var(--creme);
+  --tema-superficie-texto: var(--nanquim);
+  --tema-borda: var(--nanquim);
+  --tema-sombra: var(--infantil-2);
+  --tema-acento: var(--infantil-2);
+  --tema-balao-fundo: var(--branco);
+  --tema-balao-texto: var(--nanquim);
+  --tema-foco: var(--nanquim);
+  --tema-registro-1: var(--infantil-2);
+  --tema-registro-2: transparent;
+  --tema-selo: var(--nanquim);
+  --raio: 1.25rem;
+}
+
+[data-tema] {
+  background-color: var(--tema-fundo);
+  color: var(--tema-texto);
+}

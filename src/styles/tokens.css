@@ -1,0 +1,59 @@
+/* Tokens da Crunch! — cores fixas do CLAUDE.md, tipografia, espaço e traço de HQ.
+   Ketchup e mostarda só em coisas clicáveis (preço, adicionar, pedir). */
+
+:root {
+  /* Marca */
+  --ketchup: #d62828;
+  --mostarda: #f2b705;
+  --nanquim: #141414;
+  --creme: #f4ead5;
+  --branco: #ffffff; /* só como texto sobre ketchup: creme dá 4,19:1, branco dá 5,01:1 */
+
+  /* Linhas */
+  --noir-1: #0f1e2e;
+  --noir-2: #1f4e5f;
+  --punk-1: #ff2e88;
+  --punk-2: #8a8a8a;
+  --pop-1: #00aeef;
+  --pop-2: #e6007e; /* decorativo: só 4,5:1 com branco, nunca fundo de texto */
+  --infantil-1: #7ec8e3;
+  --infantil-2: #8fd9a8;
+
+  /* Tipografia (alternativas livres; ver fontes.css) */
+  --fonte-titulo: 'Ordinal Crunch', 'Bowlby One', 'Arial Black', Impact, sans-serif;
+  --titulo-espaco: 0.01em;
+  --fonte-balao: 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+  --fonte-texto: 'Old Standard TT', 'Century Schoolbook', Georgia, serif;
+  --fonte-onomatopeia: 'Bangers', Impact, sans-serif;
+
+  /* Escala. Títulos crescem com o CONTÊINER (cqi), não com a tela: um título numa
+     coluna estreita não pode usar o tamanho de um título de largura total.
+     Medidas na Bowlby One: "Aventuras" = 6,45 em, "Testemunhas" = 8,2 em,
+     "hambúrguer" = 7,5 em. Os mínimos cabem em 290 px (coluna em tela de 360 px). */
+  --texto-p: 1rem;
+  --texto-m: 1.125rem;
+  --texto-g: 1.25rem;
+  --titulo-4: clamp(1.125rem, 8.5cqi, 1.5rem);
+  --titulo-3: clamp(1.375rem, 6cqi, 2rem);
+  --titulo-2: clamp(1.75rem, 10cqi, 3.5rem);
+  --titulo-1: clamp(2.25rem, 11.5cqi, 5.5rem);
+  --altura-linha: 1.5;
+
+  /* Espaço */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+
+  /* Traço e sombra de HQ */
+  --traco: 3px;
+  --traco-fino: 2px;
+  --sombra: 5px 5px 0 var(--nanquim);
+  --sombra-p: 3px 3px 0 var(--nanquim);
+  --raio: 4px;
+  --largura-max: 72rem;
+}
