@@ -177,3 +177,37 @@ a {
   line-height: 1.2;
   rotate: -2deg;
 }
+
+/* Seção de conteúdo: respiro em volta e coluna central com largura máxima. */
+.secao {
+  padding: var(--esp-7) var(--esp-4) var(--esp-8);
+}
+
+.secao__conteudo {
+  max-width: var(--largura-max);
+  margin-inline: auto;
+}
+
+@media (min-width: 48rem) {
+  .secao {
+    padding: calc(var(--esp-8) + var(--esp-4)) var(--esp-6);
+  }
+}
+
+/* Grade de cards do cardápio: 1 coluna no celular, 3 quando a seção passa de 52rem.
+   Sem bolinhas de lista (VoiceOver/Safari perde a semântica com list-style: none,
+   por isso role="list" no JSX). */
+.grade-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 52rem) {
+  .grade-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

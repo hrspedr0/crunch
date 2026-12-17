@@ -1,10 +1,12 @@
 import { formatarPreco, textos } from '../data/menu.js'
 
 // "Adicionar" ainda não faz nada: o carrinho chega no Degrau 5.
-export default function BurgerCard({ item }) {
+// `selo`: texto curto de destaque (ex.: Batata dos 4 Molhos nos Extras).
+export default function BurgerCard({ item, selo }) {
   return (
-    <article className="burger-card">
+    <article className={selo ? 'burger-card burger-card--destaque' : 'burger-card'}>
       <h4 className="burger-card__nome">{item.nome}</h4>
+      {selo && <p className="burger-card__selo">{selo}</p>}
       <p className="burger-card__descricao">{item.descricao}</p>
       <div className="burger-card__rodape">
         <p className="preco">

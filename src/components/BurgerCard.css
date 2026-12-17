@@ -67,3 +67,75 @@
 [data-tema='infantil'] .burger-card {
   box-shadow: 0 7px 0 var(--tema-sombra);
 }
+
+/* Destaque (Batata dos 4 Molhos): faixa com as cores das 4 linhas no topo
+   (decorativa, sem texto por cima) e um selo de nanquim. Ketchup/mostarda
+   continuam só no preço e no botão. */
+.burger-card--destaque {
+  position: relative;
+  padding-top: calc(var(--esp-5) + 0.875rem);
+  background-image: linear-gradient(
+    to right,
+    var(--noir-2) 0 25%,
+    var(--punk-1) 25% 50%,
+    var(--pop-1) 50% 75%,
+    var(--infantil-2) 75% 100%
+  );
+  background-size: 100% 0.875rem;
+  background-repeat: no-repeat;
+  box-shadow: var(--sombra);
+}
+
+.burger-card--destaque .burger-card__nome {
+  padding-inline-end: 6.5rem; /* não passa por baixo do selo */
+  font-size: clamp(1.375rem, 8cqi, 2.25rem);
+}
+
+.burger-card__selo {
+  position: absolute;
+  top: calc(-1 * var(--esp-4));
+  right: var(--esp-4);
+  padding: 0.2em 0.7em;
+  border: var(--traco-fino) solid var(--nanquim);
+  background-color: var(--nanquim);
+  color: var(--creme); /* 15,4:1 */
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  rotate: 3deg;
+}
+
+/* Grade com uma coluna "auto" vazia no celular; no card largo, preço e botão vão para
+   ela. (A consulta de contêiner mede o próprio card, por isso só os filhos mudam.) */
+.burger-card--destaque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: 0; /* a coluna vazia não pode roubar espaço no celular */
+}
+
+.burger-card--destaque > * {
+  grid-column: 1 / -1;
+}
+
+@container (min-width: 36rem) {
+  .burger-card--destaque .burger-card__nome,
+  .burger-card--destaque .burger-card__descricao {
+    grid-column: 1;
+  }
+
+  .burger-card--destaque .burger-card__descricao {
+    max-width: 44ch;
+  }
+
+  .burger-card--destaque .burger-card__rodape {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 0 0 0 var(--esp-6);
+  }
+}
