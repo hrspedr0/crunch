@@ -1,0 +1,42 @@
+/* Extras: visual neutro da marca. Papel creme liso (os cards têm texto pequeno),
+   faixa de nanquim no topo separando das revistas.
+   Grade de 2 colunas a partir de 40rem de seção; o destaque ocupa a linha inteira. */
+
+.extras {
+  border-top: var(--traco) solid var(--nanquim);
+}
+
+.extras__cabeca {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.extras__cabeca p {
+  max-width: 38ch;
+}
+
+.extras__grupos {
+  display: grid;
+  gap: var(--esp-8);
+  margin-top: var(--esp-7);
+}
+
+.extras__grupo {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+/* Espaço para o selo do destaque, que sobe acima do card. */
+.extras__destaque {
+  padding-top: var(--esp-3);
+}
+
+@container (min-width: 40rem) {
+  .extras .extras__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .extras__destaque {
+    grid-column: 1 / -1;
+  }
+}

@@ -70,21 +70,8 @@
 }
 
 .banca__capa {
-  position: relative;
-  display: block;
   height: var(--banca-altura-capa);
-  aspect-ratio: var(--capa-proporcao);
-  overflow: hidden;
   box-shadow: var(--sombra-p);
-}
-
-.banca__capa img {
-  position: absolute;
-  top: var(--capa-y);
-  left: var(--capa-x);
-  width: var(--capa-largura);
-  max-width: none;
-  height: auto;
 }
 
 /* Etiqueta de banca presa na borda da prateleira, metade para fora. */

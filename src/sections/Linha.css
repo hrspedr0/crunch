@@ -1,0 +1,259 @@
+/* Linha: cada uma abre como a página de uma revista.
+   Celular: rótulo + título, capa, personagem, molho, lanches (tudo empilhado).
+   A partir de 52rem de seção: capa à esquerda (página par), título, personagem e
+   molho à direita (página ímpar); os lanches ocupam a largura toda embaixo.
+   As cores vêm do tema (data-tema); aqui só a moldura muda por linha. */
+
+.linha {
+  border-top: var(--traco) solid var(--nanquim);
+}
+
+.linha__abertura {
+  display: grid;
+  grid-template-areas:
+    'cabeca'
+    'palco'
+    'historia';
+  gap: var(--esp-6);
+}
+
+/* ---------- Cabeça: rótulo da linha + título da revista ---------- */
+
+.linha__cabeca {
+  grid-area: cabeca;
+  container-type: inline-size;
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-3);
+}
+
+.linha__rotulo {
+  padding: 0.2em 0.6em;
+  border: var(--traco-fino) solid var(--tema-borda);
+  background-color: var(--tema-superficie);
+  color: var(--tema-superficie-texto);
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  rotate: -2deg;
+}
+
+/* Tamanho pelo contêiner da cabeça (a coluna), não pela seção:
+   "Aventuras" = 6,45 em → 14cqi ocupa 90 % da coluna. */
+.linha__titulo {
+  font-size: clamp(2rem, 14cqi, 4.5rem);
+  line-height: 1;
+}
+
+/* ---------- Palco: a capa sobre a textura da linha (sem texto aqui) ---------- */
+
+.linha__palco {
+  grid-area: palco;
+  display: grid;
+  place-items: center;
+  padding: var(--esp-6) var(--esp-5);
+  border: var(--traco) solid var(--tema-borda);
+  border-radius: var(--raio);
+}
+
+.linha__capa {
+  width: min(100%, 20rem);
+  border: var(--traco-fino) solid var(--nanquim);
+  box-shadow: 6px 6px 0 var(--tema-sombra);
+}
+
+/* ---------- História: personagem (recordatório) e molho (balão) ---------- */
+
+.linha__historia {
+  grid-area: historia;
+  display: grid;
+  align-content: start;
+  gap: var(--esp-6);
+}
+
+/* Recordatório de HQ: caixa lisa, como a legenda do narrador. */
+.linha__personagem {
+  display: grid;
+  gap: var(--esp-2);
+  max-width: 34rem;
+  padding: var(--esp-4) var(--esp-5);
+  border: var(--traco) solid var(--tema-borda);
+  border-radius: var(--raio);
+  background-color: var(--tema-superficie);
+  color: var(--tema-superficie-texto);
+  box-shadow: 5px 5px 0 var(--tema-sombra);
+}
+
+/* Papel: rótulo curto em caixa-alta, como a legenda do narrador. */
+.linha__personagem-papel {
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Nome (quando aparece): título curto do quadro. */
+.linha__personagem-nome {
+  font-family: var(--fonte-titulo);
+  font-size: var(--titulo-4);
+  line-height: 1.1;
+  letter-spacing: var(--titulo-espaco);
+}
+
+.linha__personagem-nome strong {
+  font-weight: 400;
+}
+
+.linha__molho {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-3);
+}
+
+/* O balão tem margem própria embaixo (espaço da cauda). */
+.linha__molho .balao {
+  margin-top: var(--esp-2);
+}
+
+/* Nome do molho no balão: título curto, maior que a fala. */
+.linha__molho-nome {
+  display: block;
+  margin-bottom: 0.3em;
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 1.45em;
+  line-height: 1.05;
+  letter-spacing: var(--titulo-espaco);
+}
+
+.linha__molho-descricao {
+  max-width: 40ch;
+}
+
+/* ---------- Cardápio da linha ---------- */
+
+.linha__cardapio {
+  display: grid;
+  gap: var(--esp-3);
+  margin-top: var(--esp-8);
+}
+
+.linha__brinde {
+  max-width: 40ch;
+  font-style: italic;
+}
+
+.linha__cardapio .grade-cards {
+  margin-top: var(--esp-4);
+}
+
+/* ---------- Página dupla a partir de 52rem de seção ---------- */
+
+@container (min-width: 52rem) {
+  .linha__abertura {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'palco cabeca'
+      'palco historia';
+    column-gap: var(--esp-7);
+    row-gap: var(--esp-6);
+  }
+
+  .linha__palco {
+    align-self: start;
+    padding: var(--esp-7) var(--esp-6);
+  }
+
+  .linha__capa {
+    width: min(100%, 24rem);
+  }
+}
+
+/* ---------- Moldura de cada linha ---------- */
+
+/* Noir: capa P&B sob a chuva (hachura) com um foco de luz no centro do palco.
+   Redefine o background-image da .textura-hachura para somar o foco. */
+.linha--noir .linha__palco {
+  background-color: var(--noir-2);
+  background-image:
+    radial-gradient(ellipse 60% 55% at 50% 40%, rgb(244 234 213 / 0.14), transparent 70%),
+    repeating-linear-gradient(115deg, rgb(244 234 213 / 0.07) 0 1px, transparent 1px 9px);
+}
+
+.linha--noir .linha__capa {
+  border-color: var(--creme);
+}
+
+/* Punk: fotocópia cinza, capa torta com borda rasgada e fita rosa. */
+.linha--punk .linha__palco {
+  position: relative;
+  border-radius: 0;
+  background-color: var(--punk-2);
+}
+
+.linha--punk .linha__palco::before {
+  content: '';
+  position: absolute;
+  top: var(--esp-4);
+  left: 50%;
+  z-index: 1;
+  width: 7rem;
+  height: 1.5rem;
+  background-color: rgb(255 46 136 / 0.85);
+  translate: -50% 0;
+  rotate: -4deg;
+}
+
+.linha--punk .linha__capa {
+  border: 0;
+  box-shadow: none; /* clip-path da borda rasgada cortaria a sombra */
+  rotate: -2deg;
+}
+
+.linha--punk .linha__personagem {
+  border-radius: 0;
+  rotate: 1deg;
+}
+
+/* Pop: papel com retícula CMYK, traço grosso e sombra magenta. */
+.linha--pop .linha__palco {
+  border-width: 4px;
+  background-color: var(--branco);
+}
+
+.linha--pop .linha__capa {
+  border-width: 4px;
+  box-shadow: 8px 8px 0 var(--pop-2);
+}
+
+.linha--pop .linha__personagem {
+  border-width: 4px;
+}
+
+/* Infantil: céu de bolinhas, tudo arredondado, sombra verde-menta embaixo. */
+.linha--infantil .linha__palco {
+  --reticula-cor: rgb(255 255 255 / 0.55);
+  --reticula-passo: 14px;
+  background-color: var(--infantil-2);
+}
+
+.linha--infantil .linha__capa {
+  border-radius: 1rem;
+  box-shadow: 0 8px 0 var(--nanquim);
+}
+
+.linha--infantil .linha__personagem {
+  box-shadow: 0 6px 0 var(--tema-sombra);
+}
+
+/* Infantil: o título é o mais longo ("As Aventuras de Pipo"). Medido na Bowlby One,
+   "As Aventuras" = 8,4 em → 10cqi ocupa 84 % da coluna: 2 linhas na página dupla. */
+.linha--infantil .linha__titulo {
+  font-size: clamp(2rem, 10cqi, 3.75rem);
+}

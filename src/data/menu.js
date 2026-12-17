@@ -54,6 +54,7 @@ export const textos = {
   extras: {
     titulo: 'Extras',
     intro: 'Para acompanhar qualquer revista.',
+    destaque: 'Crossover', // selo do item em destaque
   },
   sobre: {
     titulo: 'A origem secreta',
@@ -105,6 +106,7 @@ export const linhas = [
       alt: 'Capa em preto e branco de Prova Nº\u00A07: o Detetive Fumaça, de chapéu e sobretudo, segura a garrafa do molho, a única coisa em cor.',
     },
     personagem: {
+      papel: 'O detetive', // rótulo do quadro (caixa-alta via CSS)
       nome: 'Detetive Fumaça',
       descricao: 'Sobretudo, chapéu e poucas palavras. Ele sempre encontra a última pista.',
     },
@@ -147,6 +149,7 @@ export const linhas = [
       alt: 'Capa de Ruiva Pimenta: a punk de moicano vermelho salta com a guitarra numa mão e a garrafa do molho Grito na outra.',
     },
     personagem: {
+      papel: 'A rebelde', // rótulo do quadro (caixa-alta via CSS)
       nome: 'Ruiva Pimenta',
       descricao: 'Moicano, jaqueta de couro e guitarra nas costas. Ela não fala: grita.',
     },
@@ -189,6 +192,7 @@ export const linhas = [
       alt: 'Capa de As Aventuras de Kapow!: o herói de máscara e capa vermelha ergue a garrafa do molho Kapow!.',
     },
     personagem: {
+      papel: 'O herói', // rótulo do quadro (caixa-alta via CSS)
       // PENDENTE: herói se chama "Kapow!" (como na capa) ou "Super Cheddar"?
       nome: 'Kapow!',
       descricao: 'Capa vermelha, sorriso confiante e uma missão: salvar a sua fome.',
@@ -232,6 +236,7 @@ export const linhas = [
       alt: 'Capa de As Aventuras de Pipo: o menino de óculos de aviador abraça a garrafa do molho Nuvem e sonha que voa.',
     },
     personagem: {
+      papel: 'O sonhador', // rótulo do quadro (caixa-alta via CSS)
       nome: 'Pipo',
       descricao: 'Oito anos, óculos de aviador e uma toalha de capa. Um dia ele ainda vai voar.',
     },
@@ -286,6 +291,7 @@ export const extras = [
         nome: 'Batata dos 4 Molhos',
         descricao: 'Porção grande com Prova Nº\u00A07, Grito, Kapow! e Nuvem para mergulhar.',
         preco: 2900,
+        destaque: true, // em destaque nos Extras
       },
     ],
   },
