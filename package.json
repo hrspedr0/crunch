@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "webp": "node -e \"const sharp=require('sharp'),fs=require('fs');for(const d of ['public/capas','public/logos'])for(const f of fs.readdirSync(d).filter(f=>f.endsWith('.jpg')))sharp(d+'/'+f).webp({quality:82}).toFile(d+'/'+f.replace(/\\\\.jpg$/,'.webp')).then(i=>console.log(d+'/'+f,'->',i.width+'x'+i.height,Math.round(i.size/1024)+' KB'))\""
+    "webp": "node -e \"const sharp=require('sharp'),fs=require('fs');for(const d of ['public/capas','public/logos','public/hero'])for(const f of fs.readdirSync(d).filter(f=>f.endsWith('.jpg')))sharp(d+'/'+f).webp({quality:82}).toFile(d+'/'+f.replace(/\\\\.jpg$/,'.webp')).then(i=>console.log(d+'/'+f,'->',i.width+'x'+i.height,Math.round(i.size/1024)+' KB'))\"",
+    "logo:recorte": "node scripts/recorte-logo.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

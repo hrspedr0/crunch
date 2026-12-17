@@ -1,0 +1,143 @@
+/* A Coleção: banca de revistas. As capas, todas da mesma altura (--banca-altura-capa,
+   calculada em Colecao.jsx), ficam apoiadas retas em prateleiras de nanquim;
+   a borda da prateleira passa na frente do pé da capa, e a etiqueta da banca
+   (mostarda: é o que se clica) fica presa nessa borda.
+   Celular: 2 por prateleira. A partir de 44rem de seção: as 4 numa prateleira só. */
+
+.colecao {
+  padding: var(--esp-7) var(--esp-3) var(--esp-8);
+}
+
+.colecao__cabeca {
+  display: grid;
+  gap: var(--esp-3);
+  max-width: var(--largura-max);
+  margin-inline: auto;
+}
+
+.colecao__cabeca p {
+  max-width: 38ch;
+}
+
+.banca {
+  --banca-vao: var(--esp-5);
+  --prateleira: 1rem;
+  --pe-escondido: 0.375rem; /* quanto do pé da capa fica atrás da borda */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: calc(var(--esp-7) + var(--esp-2)) var(--banca-vao);
+  max-width: var(--largura-max);
+  margin: var(--esp-6) auto 0;
+  padding: var(--esp-5) var(--esp-3) var(--esp-7);
+  border: var(--traco) solid var(--nanquim);
+  box-shadow: var(--sombra);
+  list-style: none;
+  /* Fundo da banca: retícula clara, só aparece entre as capas (nada de texto aqui). */
+  background-color: var(--creme);
+  background-image: radial-gradient(circle, rgb(20 20 20 / 0.12) 26%, transparent 30%);
+  background-size: 10px 10px;
+}
+
+.banca__item {
+  position: relative;
+  container-type: inline-size;
+  padding-bottom: calc(var(--prateleira) - var(--pe-escondido));
+}
+
+/* Borda da prateleira: cobre também metade do vão de cada lado, para as peças
+   vizinhas formarem uma tábua só. */
+.banca__item::after {
+  content: '';
+  position: absolute;
+  inset: auto calc(var(--banca-vao) / -2 - 1px) 0;
+  z-index: 1;
+  height: var(--prateleira);
+  border-top: var(--traco-fino) solid #3a3a3a;
+  background-color: var(--nanquim);
+}
+
+.banca__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.banca__link:focus-visible {
+  outline-offset: 6px;
+}
+
+.banca__capa {
+  position: relative;
+  display: block;
+  height: var(--banca-altura-capa);
+  aspect-ratio: var(--capa-proporcao);
+  overflow: hidden;
+  box-shadow: var(--sombra-p);
+}
+
+.banca__capa img {
+  position: absolute;
+  top: var(--capa-y);
+  left: var(--capa-x);
+  width: var(--capa-largura);
+  max-width: none;
+  height: auto;
+}
+
+/* Etiqueta de banca presa na borda da prateleira, metade para fora. */
+.banca__etiqueta {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  translate: 0 55%;
+  max-width: 100%;
+  padding: 0.25em 0.55em;
+  border: var(--traco-fino) solid var(--nanquim);
+  background-color: var(--mostarda);
+  color: var(--nanquim); /* 10,1:1 */
+  font-family: var(--fonte-balao);
+  font-size: clamp(0.875rem, 9.5cqi, 1.125rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: -2deg;
+}
+
+.banca__link:hover .banca__etiqueta {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banca__capa {
+    transition: translate 160ms ease-out;
+  }
+
+  .banca__link:hover .banca__capa,
+  .banca__link:focus-visible .banca__capa {
+    translate: 0 -0.5rem;
+  }
+}
+
+@container (min-width: 44rem) {
+  .banca {
+    --banca-vao: var(--esp-6);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: var(--esp-6) var(--esp-6) var(--esp-7);
+  }
+
+  .banca__etiqueta {
+    font-size: clamp(0.875rem, 8cqi, 1.125rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  .colecao {
+    padding-inline: var(--esp-5);
+  }
+}

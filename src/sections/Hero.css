@@ -1,0 +1,102 @@
+/* Hero: a ilustração (com moldura de papel) é o primeiro quadro da revista,
+   sobre a noite do tema noir com chuva em hachura. Tudo dentro do quadro é medido
+   em cqi (largura do quadro), então logo e textos acompanham a imagem e ficam
+   sempre sobre o céu, em qualquer largura.
+   Duas composições, com a mesma consulta do <source> em Hero.jsx:
+   - retrato estreito: imagem vertical, texto no terço de cima;
+   - o resto: imagem horizontal, texto no canto superior esquerdo. */
+
+.hero {
+  padding: var(--esp-3);
+}
+
+.hero__quadro {
+  position: relative;
+  container-type: inline-size;
+  margin-inline: auto;
+  box-shadow: 6px 6px 0 var(--tema-sombra);
+}
+
+.hero__imagem {
+  width: 100%;
+  height: auto;
+}
+
+.hero__texto {
+  position: absolute;
+  inset: 6cqi 7cqi auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3cqi;
+}
+
+/* O logo é a única luz quente do céu: brilho fixo, a animação do neon fica para o Degrau 7. */
+.hero__logo {
+  width: 60cqi;
+}
+
+.hero__logo img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 3cqi rgb(242 183 5 / 0.35));
+}
+
+/* Recordatório de HQ: caixa lisa, então o texto não depende da imagem para ter contraste. */
+.hero__slogan {
+  padding: 0.3em 0.6em;
+  border: var(--traco-fino) solid var(--nanquim);
+  background-color: var(--creme);
+  box-shadow: var(--sombra-p);
+  color: var(--nanquim); /* 15,4:1 */
+  font-family: var(--fonte-balao);
+  font-size: clamp(1rem, 4.6cqi, 1.375rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.hero__cta {
+  font-size: clamp(1rem, 4.8cqi, 1.25rem);
+  text-decoration: none;
+}
+
+@media (min-width: 48rem), (orientation: landscape) {
+  .hero {
+    padding: var(--esp-5);
+  }
+
+  /* O quadro inteiro cabe na tela: largura limitada pela altura disponível (16:9). */
+  .hero__quadro {
+    width: min(100%, 90rem, calc((100vh - var(--altura-cabecalho) - 2 * var(--esp-5)) * 2576 / 1449));
+    width: min(100%, 90rem, calc((100svh - var(--altura-cabecalho) - 2 * var(--esp-5)) * 2576 / 1449));
+  }
+
+  /* Slogan e CTA numa linha só e mais largos que o logo se preciso: em quadros
+     pequenos (tablet, celular deitado) avançam sobre o poste, mas não estouram a base. */
+  .hero__texto {
+    inset: 3cqi auto auto 4.6cqi;
+    gap: max(1.4cqi, var(--esp-2));
+  }
+
+  .hero__logo {
+    width: max(25cqi, 7.5rem);
+  }
+
+  .hero__slogan,
+  .hero__cta {
+    white-space: nowrap;
+  }
+
+  .hero__logo img {
+    filter: drop-shadow(0 0 1.5cqi rgb(242 183 5 / 0.35));
+  }
+
+  .hero__slogan {
+    font-size: clamp(1rem, 1.5cqi, 1.375rem);
+  }
+
+  .hero__cta {
+    font-size: clamp(0.9375rem, 1.6cqi, 1.25rem);
+  }
+}

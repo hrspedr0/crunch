@@ -11,8 +11,10 @@ import Footer from './sections/Footer.jsx'
 export default function App() {
   return (
     <>
-      <a href="#conteudo">{textos.pularParaConteudo}</a>
-      <div id="topo">
+      <a className="pular" href="#conteudo">
+        {textos.pularParaConteudo}
+      </a>
+      <div id="topo" className="topo">
         <Header />
       </div>
       <main id="conteudo">
