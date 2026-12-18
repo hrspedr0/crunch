@@ -149,6 +149,31 @@
   line-height: 1;
 }
 
+/* Destaque ao adicionar: um "pulo" curto do contador. A versão completa (onomatopeia)
+   fica para o Degrau 7. Sem movimento, só um lampejo de cor. */
+@media (prefers-reduced-motion: no-preference) {
+  .cabecalho__contador[data-destaque='true'] {
+    animation: contador-pulo 360ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecalho__contador[data-destaque='true'] {
+    animation: contador-lampejo 600ms steps(1, end);
+  }
+}
+
+@keyframes contador-pulo {
+  0% { scale: 1; }
+  40% { scale: 1.45; rotate: -8deg; }
+  100% { scale: 1; rotate: 0deg; }
+}
+
+@keyframes contador-lampejo {
+  0% { background-color: var(--creme); }
+  100% { background-color: var(--mostarda); }
+}
+
 @media (min-width: 48rem) {
   .cabecalho {
     gap: var(--esp-5);

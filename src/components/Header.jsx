@@ -1,10 +1,17 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { catalogo, ID_GAVETA, useCarrinho } from '../context/carrinho.js'
 import { marca, textos } from '../data/menu.js'
 import './Header.css'
 
-// Contador fixo em 0 até o Degrau 5 (CartContext).
-export default function Header({ itensNoCarrinho = 0 }) {
+export default function Header() {
   const { navegacao, carrinho } = textos
+  const { totalItens, ultimaAdicao, aberto, abrir } = useCarrinho()
+  // Aviso para leitor de tela ao adicionar (o contador visual é aria-hidden).
+  // Inclui o total, para repetir o aviso quando o mesmo item é adicionado de novo.
+  const nomeAdicionado = ultimaAdicao && catalogo.get(ultimaAdicao.id)?.nome
+  const aviso = nomeAdicionado
+    ? `${carrinho.adicionado(nomeAdicionado)} ${carrinho.botao}: ${carrinho.itens(totalItens)}.`
+    : ''
   const idLista = useId()
   const [menuAberto, setMenuAberto] = useState(false)
   const refCabecalho = useRef(null)
@@ -53,13 +60,30 @@ export default function Header({ itensNoCarrinho = 0 }) {
         </ul>
       </nav>
 
-      <button type="button" className="botao cabecalho__carrinho">
+      <button
+        type="button"
+        className="botao cabecalho__carrinho"
+        aria-haspopup="dialog"
+        aria-expanded={aberto}
+        aria-controls={ID_GAVETA}
+        onClick={abrir}
+      >
         {carrinho.botao}
-        <span className="cabecalho__contador" aria-hidden="true">
-          {itensNoCarrinho}
+        {/* A `key` remonta o contador a cada adição: a animação de destaque roda de novo.
+            Sem adição nesta visita (carrinho vindo do localStorage), não há destaque. */}
+        <span
+          key={ultimaAdicao?.vez ?? 0}
+          className="cabecalho__contador"
+          data-destaque={ultimaAdicao ? 'true' : undefined}
+          aria-hidden="true"
+        >
+          {totalItens}
         </span>
-        <span className="sr-only"> ({carrinho.itens(itensNoCarrinho)})</span>
+        <span className="sr-only"> ({carrinho.itens(totalItens)})</span>
       </button>
+      <p className="sr-only" role="status">
+        {aviso}
+      </p>
     </header>
   )
 }

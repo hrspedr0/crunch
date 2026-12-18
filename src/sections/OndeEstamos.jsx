@@ -1,3 +1,4 @@
+import { linkWhatsApp, numeroWhatsApp } from '../context/carrinho.js'
 import { local, textos } from '../data/menu.js'
 
 // Mapa entra no Degrau 6.
@@ -31,11 +32,7 @@ export default function OndeEstamos() {
 
       <h3>{ondeEstamos.contatoTitulo}</h3>
       <p>
-        {whatsapp.numero ? (
-          <a href={`https://wa.me/${whatsapp.numero}`}>{whatsapp.texto}</a>
-        ) : (
-          whatsapp.texto
-        )}
+        {numeroWhatsApp ? <a href={linkWhatsApp()}>{whatsapp.texto}</a> : whatsapp.semNumero}
       </p>
     </section>
   )

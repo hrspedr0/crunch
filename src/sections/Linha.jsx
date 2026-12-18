@@ -2,6 +2,7 @@ import { textos } from '../data/menu.js'
 import Balao from '../components/Balao.jsx'
 import BurgerCard from '../components/BurgerCard.jsx'
 import Capa from '../components/Capa.jsx'
+import { useCarrinho } from '../context/carrinho.js'
 import './Linha.css'
 
 // Seção reutilizável: as 4 linhas usam o mesmo componente. A identidade vem do tema
@@ -25,6 +26,7 @@ export default function Linha({ linha }) {
   const { colecao, linha: rotulos } = textos
   // O nome só aparece quando não repete o título da revista (Ruiva Pimenta, Kapow!).
   const mostrarNome = linha.personagem.nome !== linha.titulo
+  const { adicionar } = useCarrinho()
 
   return (
     <section
@@ -73,7 +75,7 @@ export default function Linha({ linha }) {
           <ul className="grade-cards" role="list">
             {linha.lanches.map((lanche) => (
               <li key={lanche.id}>
-                <BurgerCard item={lanche} />
+                <BurgerCard item={lanche} aoAdicionar={(item) => adicionar(item.id)} />
               </li>
             ))}
           </ul>

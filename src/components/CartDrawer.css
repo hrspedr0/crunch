@@ -1,0 +1,516 @@
+/* Gaveta do carrinho: <dialog> modal colado à direita, papel creme da marca.
+   Celular: ocupa a tela toda. Desktop: coluna de 28rem com o site escurecido atrás.
+   Cabeçalho e rodapé (total + Pedir) fixos; só o meio rola.
+   Clicável = ketchup/mostarda. Ketchup sobre creme dá 4,2:1, por isso nunca é cor de
+   texto aqui: vai em fundo de botão, sublinhado ou barra. */
+
+/* A página atrás não rola enquanto a gaveta está aberta. */
+html:has(.gaveta[open]) {
+  overflow: hidden;
+}
+
+.gaveta {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 28rem);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: var(--traco) solid var(--nanquim);
+  background: none;
+  color: var(--nanquim);
+}
+
+.gaveta::backdrop {
+  background-color: rgb(20 20 20 / 0.65);
+}
+
+.gaveta__painel {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  background-color: var(--creme);
+  color: var(--nanquim); /* 15,4:1 */
+}
+
+/* --- Cabeçalho ---------------------------------------------------------------- */
+
+.gaveta__cabeca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  min-height: var(--altura-cabecalho);
+  padding: var(--esp-2) var(--esp-4);
+  border-bottom: var(--traco) solid var(--nanquim);
+}
+
+.gaveta__titulo {
+  font-size: clamp(1.375rem, 7cqi, 2rem);
+}
+
+.gaveta__titulo:focus {
+  outline: none; /* recebe foco só por programa (ao remover item / voltar) */
+}
+
+.gaveta__fechar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--esp-3);
+  border: var(--traco-fino) solid var(--nanquim);
+  border-radius: var(--raio);
+  background-color: var(--mostarda);
+  color: var(--nanquim); /* 10,1:1 */
+  box-shadow: var(--sombra-p);
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gaveta__fechar > span:first-child {
+  font-family: var(--fonte-texto);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.gaveta__fechar:active {
+  box-shadow: none;
+  translate: 2px 2px;
+}
+
+/* --- Corpo (rola) --------------------------------------------------------------- */
+
+.gaveta__corpo {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-6);
+  padding: var(--esp-5) var(--esp-4) var(--esp-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gaveta__secao-titulo {
+  padding: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-g);
+  line-height: 1.1;
+}
+
+.gaveta__secao-titulo:focus {
+  outline: none;
+}
+
+/* Vazio */
+.gaveta__vazio {
+  justify-items: start;
+  gap: var(--esp-4);
+}
+
+.gaveta__vazio .botao {
+  text-decoration: none;
+}
+
+.gaveta__vazio-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-g);
+}
+
+/* --- Itens ------------------------------------------------------------------------ */
+
+.gaveta__itens {
+  display: grid;
+  gap: var(--esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gaveta__item {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: var(--traco-fino) solid var(--nanquim);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+  box-shadow: var(--sombra-p);
+}
+
+.gaveta__item-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.gaveta__item-nome {
+  font-size: clamp(1rem, 6cqi, 1.25rem);
+}
+
+.gaveta__item-preco {
+  flex: none;
+  padding: 0.1em var(--esp-2);
+  border: var(--traco-fino) solid var(--nanquim);
+  background-color: var(--mostarda);
+  color: var(--nanquim); /* 10,1:1 */
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-p);
+  line-height: 1.3;
+  rotate: -2deg;
+}
+
+.gaveta__item-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+/* Quantidade: [−] 2 [+] */
+.quantidade {
+  display: inline-flex;
+  align-items: center;
+  border: var(--traco-fino) solid var(--nanquim);
+  border-radius: var(--raio);
+}
+
+.quantidade__botao {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background-color: var(--mostarda);
+  color: var(--nanquim); /* 10,1:1 */
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.quantidade__botao:first-child {
+  border-right: var(--traco-fino) solid var(--nanquim);
+}
+
+.quantidade__botao:last-child {
+  border-left: var(--traco-fino) solid var(--nanquim);
+}
+
+.quantidade__botao:hover {
+  background-color: #ffc81f;
+}
+
+/* No limite: continua focável (aria-disabled), mas perde a cor de "clicável". */
+.quantidade__botao[aria-disabled='true'] {
+  background-color: var(--creme);
+  color: rgb(20 20 20 / 0.45);
+  cursor: not-allowed;
+}
+
+.quantidade__valor {
+  min-width: 2.5rem;
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-m);
+  text-align: center;
+}
+
+.gaveta__remover {
+  min-height: 44px;
+  padding: 0 var(--esp-2);
+  border: 0;
+  background: none;
+  color: var(--nanquim);
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--ketchup);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.gaveta__remover:hover {
+  text-decoration-thickness: 5px;
+}
+
+/* --- Esvaziar (com confirmação) e depois de pedir --- */
+
+.gaveta__esvaziar {
+  justify-self: end;
+}
+
+.gaveta__confirmar {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: var(--traco) solid var(--nanquim);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+}
+
+.gaveta__confirmar-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.gaveta__enviado {
+  justify-items: start;
+  gap: var(--esp-4);
+}
+
+/* --- Campos ------------------------------------------------------------------------ */
+
+.campo {
+  display: grid;
+  gap: var(--esp-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.campo__rotulo {
+  padding: 0;
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.campo__rotulo--p {
+  font-size: 0.875rem;
+}
+
+.campo__dica {
+  font-size: var(--texto-p);
+}
+
+.campo__entrada {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--esp-2) var(--esp-3);
+  border: var(--traco-fino) solid var(--nanquim);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+  color: var(--nanquim);
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-m); /* 18 px: o iOS não dá zoom ao focar */
+  line-height: 1.4;
+}
+
+.campo__entrada::placeholder {
+  color: #5c5c5c; /* 6,7:1 sobre branco */
+  font-style: italic;
+}
+
+textarea.campo__entrada {
+  resize: vertical;
+}
+
+.campo__entrada:focus-visible {
+  outline: 3px solid var(--nanquim);
+  outline-offset: 2px;
+}
+
+.campo__entrada[aria-invalid='true'] {
+  border-color: var(--ketchup);
+  border-width: var(--traco);
+}
+
+.campo__erro {
+  padding-inline-start: var(--esp-3);
+  border-inline-start: 5px solid var(--ketchup);
+  font-size: var(--texto-p);
+  font-weight: 700;
+}
+
+/* --- Dados do cliente ------------------------------------------------------------------ */
+
+.gaveta__dados {
+  display: grid;
+  gap: var(--esp-5);
+  min-width: 0;
+  margin: 0;
+  padding: var(--esp-5) 0 0;
+  border: 0;
+  border-top: var(--traco) solid var(--nanquim);
+}
+
+/* <legend> não entra no grid: o float o põe no fluxo como os outros filhos. */
+.gaveta__dados > legend {
+  float: left;
+  width: 100%;
+}
+
+.gaveta__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: var(--esp-1);
+}
+
+.gaveta__opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  padding: var(--esp-1) var(--esp-4) var(--esp-1) var(--esp-3);
+  border: var(--traco-fino) solid var(--nanquim);
+  border-radius: 999px;
+  background-color: var(--branco);
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gaveta__opcao input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--nanquim);
+}
+
+.gaveta__opcao:has(:checked) {
+  background-color: var(--mostarda); /* 10,1:1 */
+  box-shadow: var(--sombra-p);
+}
+
+.gaveta__opcao:has(:focus-visible) {
+  outline: 3px solid var(--nanquim);
+  outline-offset: 3px;
+}
+
+.gaveta__opcao input:focus-visible {
+  outline: none; /* o contorno vai na pílula inteira */
+}
+
+.gaveta__privacidade {
+  font-size: var(--texto-p);
+  font-style: italic;
+}
+
+/* --- Rodapé fixo ------------------------------------------------------------------------ */
+
+.gaveta__rodape {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4) var(--esp-4) max(var(--esp-4), env(safe-area-inset-bottom));
+  border-top: var(--traco) solid var(--nanquim);
+  background-color: var(--creme);
+}
+
+.gaveta__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-g);
+}
+
+.gaveta__total data {
+  font-size: clamp(1.375rem, 8cqi, 1.75rem);
+}
+
+.gaveta__pedir {
+  width: 100%;
+}
+
+.gaveta__link {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 var(--esp-2);
+  border: 0;
+  background: none;
+  color: var(--nanquim);
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--ketchup);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+/* --- Modo demonstração ------------------------------------------------------------------- */
+
+.gaveta__demo {
+  gap: var(--esp-4);
+}
+
+.gaveta__mensagem {
+  width: 100%;
+  padding: var(--esp-4);
+  border: var(--traco-fino) dashed var(--nanquim);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+  color: var(--nanquim);
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-p);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  resize: vertical;
+}
+
+.gaveta__copiar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.gaveta__status {
+  font-size: var(--texto-p);
+  font-weight: 700;
+}
+
+/* --- Foco ------------------------------------------------------------------------------------- */
+
+.gaveta :focus-visible {
+  outline-color: var(--nanquim);
+}
+
+/* --- Movimento: entra deslizando da direita -------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .gaveta[open] {
+    animation: gaveta-entra 220ms ease-out;
+  }
+
+  .gaveta[open]::backdrop {
+    animation: gaveta-fundo 220ms ease-out;
+  }
+
+  .quantidade__botao:active:not([aria-disabled='true']) {
+    scale: 0.92;
+  }
+}
+
+@keyframes gaveta-entra {
+  from {
+    translate: 100% 0;
+  }
+}
+
+@keyframes gaveta-fundo {
+  from {
+    opacity: 0;
+  }
+}
