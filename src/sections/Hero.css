@@ -31,9 +31,22 @@
   gap: 3cqi;
 }
 
-/* O logo é a única luz quente do céu: brilho fixo, a animação do neon fica para o Degrau 7. */
+/* O logo é a única luz quente do céu: brilho fixo no contorno (drop-shadow) e um halo
+   atrás, em camada própria, que pulsa só por opacity. */
 .hero__logo {
+  position: relative;
+  isolation: isolate;
   width: 60cqi;
+}
+
+.hero__logo::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  z-index: -1;
+  background-image: radial-gradient(closest-side, rgb(242 183 5 / 0.42), rgb(242 183 5 / 0.16) 55%, transparent);
+  opacity: 0.7;
+  pointer-events: none;
 }
 
 .hero__logo img {
@@ -98,5 +111,56 @@
 
   .hero__cta {
     font-size: clamp(0.9375rem, 1.6cqi, 1.25rem);
+  }
+}
+
+/* Neon: pisca ao acender e fica aceso; o halo segue pulsando de leve.
+   São 2 apagões em 1,3 s, abaixo do limite de 3 clarões por segundo (WCAG 2.3.1). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero__logo[data-entrada='espera'] {
+    opacity: 0.2;
+  }
+
+  .hero__logo[data-entrada='vista'] {
+    animation: neon-acende 1300ms linear;
+  }
+
+  .hero__logo::before {
+    animation: neon-pulsa 2600ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes neon-acende {
+  0%,
+  14% {
+    opacity: 0.2;
+  }
+  17%,
+  30% {
+    opacity: 1;
+  }
+  33%,
+  48% {
+    opacity: 0.3;
+  }
+  51%,
+  68% {
+    opacity: 0.95;
+  }
+  71%,
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes neon-pulsa {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
   }
 }

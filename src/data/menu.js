@@ -15,6 +15,8 @@ export const marca = {
 
 // Textos de interface e das seções. Aprovados pelo Pedro.
 export const textos = {
+  // Estouram em rodízio sobre o botão "Adicionar" (só visual).
+  onomatopeias: ['CRUNCH!', 'NHAC!', 'CROC!'],
   pularParaConteudo: 'Pular para o conteúdo',
   navegacao: {
     rotulo: 'Navegação principal',

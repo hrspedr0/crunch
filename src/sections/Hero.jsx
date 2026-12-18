@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { useEntrada } from '../components/useEntrada.js'
 import { marca, textos } from '../data/menu.js'
 import './Hero.css'
 
@@ -9,6 +11,9 @@ const RETRATO_ESTREITO = '(max-width: 47.99rem) and (orientation: portrait)'
 export default function Hero() {
   const { hero } = textos
   const { desktop, mobile } = hero.imagens
+  // O neon só pisca com o logo já carregado (senão piscaria no vazio em rede lenta).
+  const [logoCarregado, setLogoCarregado] = useState(false)
+  const refLogo = useEntrada({ ativa: logoCarregado })
 
   return (
     <section className="hero textura-hachura" aria-labelledby="hero-titulo" data-tema="noir">
@@ -27,8 +32,14 @@ export default function Hero() {
         </picture>
 
         <div className="hero__texto">
-          <h1 id="hero-titulo" className="hero__logo">
-            <img src={marca.logo.src} width={marca.logo.largura} height={marca.logo.altura} alt={marca.nome} />
+          <h1 ref={refLogo} id="hero-titulo" className="hero__logo">
+            <img
+              src={marca.logo.src}
+              width={marca.logo.largura}
+              height={marca.logo.altura}
+              alt={marca.nome}
+              onLoad={() => setLogoCarregado(true)}
+            />
           </h1>
           <p className="hero__slogan">{marca.slogan}</p>
           <a className="botao hero__cta" href="#colecao">

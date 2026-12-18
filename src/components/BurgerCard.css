@@ -28,6 +28,12 @@
   margin-top: var(--esp-2);
 }
 
+/* Âncora do estouro (Estouro.jsx). */
+.burger-card__acao {
+  position: relative;
+  display: flex;
+}
+
 /* Noir: foco de luz no topo, como se o lanche estivesse sob a lâmpada. */
 [data-tema='noir'] .burger-card {
   border-width: var(--traco-fino);

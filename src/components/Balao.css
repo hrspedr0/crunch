@@ -150,3 +150,31 @@
   font-size: 1.15em;
   rotate: -2deg;
 }
+
+/* Entrada (useEntrada): o balão estoura a partir da cauda, com leve rebote.
+   Rebote de 4%: com mais, o balão largo passa da borda da tela em 360 px. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .balao[data-entrada='espera'] {
+    opacity: 0;
+  }
+
+  .balao[data-entrada='vista'] {
+    transform-origin: 18% 100%;
+    animation: balao-estoura 420ms ease-out backwards;
+  }
+}
+
+@keyframes balao-estoura {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  82% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
