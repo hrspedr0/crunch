@@ -13,6 +13,20 @@ export const marca = {
   logo: { src: '/logos/logo-oficial-recorte.webp', largura: 1000, altura: 723 },
 }
 
+// Título, descrição e prévia do link. Entram no HTML pelo vite.config.js (o endereço do site
+// vem de VITE_SITE_URL). Mudou a imagem ou o slogan? `npm run og`.
+export const seo = {
+  titulo: 'Crunch! — Hamburgueria em quadrinhos',
+  descricao:
+    'Uma hamburgueria com alma de HQ: quatro revistas, quatro personagens e quatro molhos secretos. Monte seu pedido. Projeto fictício de portfólio.',
+  imagem: {
+    src: '/og.jpg',
+    largura: 1200,
+    altura: 630,
+    alt: 'Logo da Crunch! numa noite de chuva, ao lado da vitrine acesa com um hambúrguer. Legenda: "Toda mordida tem som."',
+  },
+}
+
 // Textos de interface e das seções. Aprovados pelo Pedro.
 export const textos = {
   // Estouram em rodízio sobre o botão "Adicionar" (só visual).
