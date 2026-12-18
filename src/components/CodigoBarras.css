@@ -1,0 +1,24 @@
+.codigo {
+  width: 14rem;
+  padding: var(--esp-3) var(--esp-3) var(--esp-2);
+  border: var(--traco-fino) solid var(--nanquim);
+  background-color: var(--branco);
+  color: var(--nanquim); /* 18,4:1 */
+}
+
+.codigo svg {
+  width: 100%;
+  height: 4rem;
+  fill: currentColor;
+}
+
+.codigo__texto {
+  display: block;
+  margin-top: var(--esp-1);
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}

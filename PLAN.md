@@ -18,8 +18,8 @@
 8. **Extras** — batatas (incluindo a "Batata dos 4 Molhos") e refrigerantes, com "Adicionar", em visual neutro da marca.
 9. **Edição Especial** — combo crossover com os 4 personagens (opcional, ver pendências).
 10. **Sobre** — "A origem secreta" da Crunch! contada em requadros de HQ.
-11. **Onde estamos** — endereço, horários, mapa.
-12. **Footer** — selo "Aprovado pela Autoridade do Sabor", código de barras com horário, redes, política de privacidade.
+11. **Onde estamos** — endereço, horários, botão de pedido, mapa ilustrado.
+12. **Footer** — selo "Aprovado pela Autoridade do Sabor", código de barras com horário, aviso de projeto fictício, política de privacidade.
 - **Carrinho (gaveta lateral)** — itens, quantidade, observação por item, nome, retirada/entrega, endereço; botão "Pedir pelo WhatsApp" gera a mensagem formatada.
 
 ## Conteúdo
@@ -31,7 +31,7 @@
 | Imagem do hero (cena noir com neon) | Pedro (prompt já existe) | — | Pronto — `public/hero` (desktop 16:9 e mobile 9:16), WebP pelo `npm run webp` |
 | Cardápio: 3 lanches por linha + batatas e refrigerantes, preços fictícios | Pedro + Claude | — | Pronto (`src/data/menu.js`) |
 | Textos: slogan, narrações, "Sobre", descrições dos molhos, textos alternativos (hero e capas) | Claude (rascunho) → Pedro aprova | — | Pronto (aprovados em `menu.js`) |
-| Endereço, horários e WhatsApp fictícios | Pedro | — | Parcial — rua, bairro e horários em `menu.js`; falta cidade/UF. Número do WhatsApp vai em `VITE_WHATSAPP` no `.env.local` (modelo em `.env.example`); sem ele o site fica em modo demonstração |
+| Endereço, horários e WhatsApp fictícios | Pedro | — | Pronto — rua, bairro, cidade e horários em `menu.js`; cidade: Goiânia — GO. Número do WhatsApp vai em `VITE_WHATSAPP` no `.env.local` (modelo em `.env.example`); sem ele o site fica em modo demonstração |
 | Fotos/ilustrações dos lanches | Pedro (IA) | — | Pendente |
 
 ## Degraus
@@ -42,7 +42,7 @@
 | 3 | Hero + Coleção + Header | Layout mobile-first das seções do topo | Sem rolagem horizontal em 360 px; ok no desktop | Feito (aprovado; capas com a mesma altura na banca; testado em 360, 390, 768, 1280, 1920 e celular deitado) |
 | 4 | As 4 linhas | Seção Linha reutilizável com tema por props; troca de tema ao rolar | As 4 linhas com identidade distinta, mesmo componente | Feito (aprovado; Linha com tema por `data-tema`, capa + personagem + molho no balão da linha + grade de lanches 1→3 colunas; Extras no tema da marca com a Batata dos 4 Molhos em destaque; troca de tema só pela cor de fundo de cada seção, animação no Degrau 7; quadro do personagem com o papel como rótulo e o nome só quando difere do título; testado em 360, 768, 1024, 1280 e 1920 sem rolagem horizontal) |
 | 5 | Carrinho → WhatsApp | Context, gaveta, quantidade, observações, persistência, mensagem | Pedido de teste chega formatado no WhatsApp; carrinho sobrevive a recarregar | Feito (aprovado; Context + useReducer em `src/context`, persistido no localStorage só com ids/quantidades/observações/dados do cliente, preços sempre do `menu.js`; gaveta em `<dialog>` modal: foco preso, Esc e clique fora fecham, foco volta ao botão; nome obrigatório, endereço só na entrega; número em `VITE_WHATSAPP` no `.env.local`, sem ele modo demonstração com a mensagem num quadro e botão Copiar; contador do cabeçalho com pulo curto ao adicionar (lampejo de cor com reduced-motion); testado em navegador headless a 360 e 1280 px: fluxo completo, recarregar, link wa.me decodificado e foco; pedido real recebido formatado no WhatsApp do Pedro. Pagamento obrigatório: Pix, cartão ou dinheiro com troco opcional; depois de pedir, "Pedido enviado? Começar novo pedido"; "Esvaziar carrinho" com confirmação; "R$" sempre com espaço não separável) |
-| 6 | Sobre, Onde estamos, Footer | Requadros, mapa, selo, política de privacidade | Todas as seções completas | Pendente |
+| 6 | Sobre, Onde estamos, Footer | Requadros, mapa, selo, política de privacidade | Todas as seções completas | Feito (aprovado; Sobre: página de HQ com 4 requadros em SVG, `CenaOrigem.jsx`, 1 coluna no celular e 2 alternadas no desktop; Onde estamos: mapa ilustrado fictício em SVG, `Mapa.jsx`, e botão que abre o carrinho; Footer: logo, selo, código de barras decorativo com o horário, aviso de projeto fictício e política de privacidade em `<dialog>`, com "Apagar meus dados deste aparelho" (confirmação e aviso; remove a chave do localStorage); retícula e grão de papel nos requadros e no mapa, `Impressao.jsx`, sempre abaixo dos textos; sem redes sociais; testado em navegador headless a 360, 768, 1024, 1280 e 1920 px sem rolagem horizontal). |
 | 7 | Animações e interações | Onomatopeias no "Adicionar", entrada das capas, neon do hero | Fluido no celular; desligado com reduced-motion | Pendente |
 | 8 | SEO e metadados | Title, description, Open Graph com capa, favicon (ícone C) | Prévia do link certa no WhatsApp | Pendente |
 | 9 | Revisão e corte | Imagens otimizadas (prioridade: hero, que é o LCP), navegadores, remoção do supérfluo (inclusive o styleguide temporário: `styleguide.html`, `src/Styleguide.jsx`, `src/Styleguide.css`) | Lighthouse > 90 no celular | Pendente |
@@ -58,8 +58,7 @@
 - Nome do herói pop: "Kapow!" (mesmo nome do molho) ou "Super Cheddar"?
 - Capa punk: manter fundo amarelo ou regerar puxando para rosa/cinza?
 - Edição Especial (combo crossover): entra nesta versão?
-- Cidade/UF do endereço. Número do WhatsApp: no deploy, decidir se publica com número (variável na hospedagem) ou em modo demonstração.
-- Política de privacidade (Degrau 6): citar que nome, endereço, forma de pagamento e itens do carrinho ficam salvos no localStorage do próprio aparelho.
+- Número do WhatsApp: no deploy, decidir se publica com número (variável na hospedagem) ou em modo demonstração.
 - JPG originais em `public/` (capas, logos e hero) vão junto no deploy: mover para fora de `public/` ou apagar no Degrau 9. Hero com ~700 KB por imagem (é o LCP): PRIORIDADE no Degrau 9, redimensionar e criar `srcset`. Capas WebP também em resolução cheia (até 1,1 MB): redimensionar em seguida.
 - Hospedagem: Vercel ou Netlify.
 - Opção vegetariana: fora desta versão, a menos que se decida o contrário.

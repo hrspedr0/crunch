@@ -130,37 +130,103 @@ export const textos = {
   },
   sobre: {
     titulo: 'A origem secreta',
-    // Cada item é um requadro da HQ.
+    // Cada item é um requadro da HQ. `cena` escolhe o desenho (CenaOrigem.jsx),
+    // `som` é a onomatopeia desenhada nele e `alt` descreve a ilustração.
     requadros: [
-      'Numa esquina esquecida da cidade, uma chapa velha chiava sozinha.',
-      'Toda noite, o chapeiro desenhava os pedidos em vez de anotar.',
-      'Cada lanche virou um personagem. Cada personagem ganhou um molho secreto.',
-      'Hoje são quatro revistas e uma única regra: toda mordida tem som.',
+      {
+        cena: 'esquina',
+        legenda: 'Numa esquina esquecida da cidade, uma chapa velha chiava sozinha.',
+        som: 'Tssss',
+        alt: 'Rua escura à noite. Numa janela acesa, uma chapa solta fumaça.',
+      },
+      {
+        cena: 'comandas',
+        legenda: 'Toda noite, o chapeiro desenhava os pedidos em vez de anotar.',
+        alt: 'Comandas penduradas na cozinha, com um hambúrguer, uma batata e um refrigerante desenhados a lápis.',
+      },
+      {
+        cena: 'molhos',
+        legenda: 'Cada lanche virou um personagem. Cada personagem ganhou um molho secreto.',
+        alt: 'Quatro garrafas de molho fantasiadas: de chapéu de detetive, de moicano, de máscara e capa, e de óculos de aviador.',
+      },
+      {
+        cena: 'mordida',
+        legenda: 'Hoje são quatro revistas e uma única regra: toda mordida tem som.',
+        som: 'Crunch!',
+        alt: 'Um hambúrguer mordido brilha na frente de quatro revistas coloridas.',
+      },
     ],
   },
   ondeEstamos: {
     titulo: 'Onde estamos',
     enderecoTitulo: 'Endereço',
     horariosTitulo: 'Horários',
-    contatoTitulo: 'Pedidos',
+    pedidosTitulo: 'Pedidos',
+    pedidosTexto: 'Monte o pedido aqui no site e envie pelo WhatsApp.',
+    pedir: 'Fazer meu pedido',
+    mapa: {
+      alt: 'Mapa ilustrado do quarteirão: um X marca a Crunch! na esquina da Rua das Onomatopeias com a Travessa do Balão.',
+      rua: 'Rua das Onomatopeias',
+      travessa: 'Travessa do Balão',
+      marcador: 'É aqui!',
+      legenda: 'Mapa fora de escala. A fome é em tamanho real.',
+    },
   },
   rodape: {
-    rotuloRedes: 'Redes sociais',
+    horarioRotulo: 'Horário de funcionamento',
+  },
+  // Política de privacidade (dialog aberto pelo rodapé). Precisa bater com o que o
+  // código faz: ver a persistência e a mensagem em context/carrinho.js.
+  privacidade: {
+    abrir: 'Política de privacidade',
+    titulo: 'Política de privacidade',
+    fechar: 'Fechar',
+    apagar: 'Apagar meus dados deste aparelho',
+    apagarPergunta: 'Apagar nome, endereço, pagamento e carrinho? Não dá para desfazer.',
+    apagarSim: 'Sim, apagar',
+    cancelar: 'Cancelar',
+    apagado: 'Pronto! Seus dados e o carrinho foram apagados deste aparelho.',
+    resumo:
+      'Seu nome, seu endereço e sua forma de pagamento ficam só no seu aparelho e vão apenas na mensagem do WhatsApp.',
+    blocos: [
+      {
+        titulo: 'O que fica no aparelho',
+        texto:
+          'Para você não digitar tudo de novo, o navegador guarda nome, endereço, forma de pagamento, troco, itens do carrinho e observações. Nada disso é enviado a um servidor nosso.',
+      },
+      {
+        titulo: 'O que vai no WhatsApp',
+        texto:
+          'Ao tocar em "Pedir pelo WhatsApp", o pedido e os seus dados entram numa mensagem pronta. Ela só é enviada se você confirmar no WhatsApp, que tem a própria política de privacidade. No modo demonstração, a mensagem só aparece na tela.',
+      },
+      {
+        titulo: 'O que não fazemos',
+        texto:
+          'O site não pede número de cartão, não cobra nada e não usa cookies, anúncios nem ferramentas de rastreamento.',
+      },
+      {
+        titulo: 'Como apagar',
+        texto:
+          'O botão "Apagar meus dados deste aparelho", no fim desta janela, apaga de uma vez nome, endereço, pagamento e o carrinho inteiro. Já "Esvaziar carrinho" tira só os itens, as observações e o troco. Mensagens já enviadas se apagam no próprio WhatsApp.',
+      },
+      {
+        titulo: 'Projeto fictício',
+        texto:
+          'A Crunch! não existe e nenhum pedido é preparado. Se for testar, prefira dados inventados.',
+      },
+    ],
   },
 }
 
-// PENDENTE: cidade/UF (Pedro fornece).
 // O número do WhatsApp NÃO fica aqui: vem de VITE_WHATSAPP no .env.local (ver .env.example).
 export const local = {
-  endereco: ['Rua das Onomatopeias, 7', 'Centro — Cidade/UF'],
+  endereco: ['Rua das Onomatopeias, 7', 'Centro, Goiânia — GO'],
   horarios: [
     { dias: 'Terça a domingo', horas: '18h às 23h30' },
     { dias: 'Segunda', horas: 'fechado' },
   ],
-  whatsapp: {
-    texto: 'Pedir pelo WhatsApp',
-    semNumero: 'Pedidos pelo carrinho (modo demonstração)',
-  },
+  // Versão curta, no lugar dos números do código de barras do rodapé.
+  horarioCurto: 'TER–DOM 18H–23H30',
 }
 
 export const linhas = [
