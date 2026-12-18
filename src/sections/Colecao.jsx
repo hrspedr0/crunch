@@ -1,5 +1,6 @@
 import { linhas, textos } from '../data/menu.js'
 import Capa from '../components/Capa.jsx'
+import { useEntrada } from '../components/useEntrada.js'
 import './Colecao.css'
 
 // Banca de revistas: cada capa leva à sua linha.
@@ -12,6 +13,7 @@ const ALTURA_DAS_CAPAS = `${(100 / proporcaoMaxima).toFixed(2)}cqi`
 
 export default function Colecao() {
   const { colecao } = textos
+  const refBanca = useEntrada({ seletor: '.banca__item', intervalo: 130, esperarImagem: true })
 
   return (
     <section id="colecao" className="colecao textura-papel" aria-labelledby="colecao-titulo">
@@ -20,7 +22,7 @@ export default function Colecao() {
         <p>{colecao.intro}</p>
       </div>
 
-      <ul className="banca" style={{ '--banca-altura-capa': ALTURA_DAS_CAPAS }}>
+      <ul ref={refBanca} className="banca" style={{ '--banca-altura-capa': ALTURA_DAS_CAPAS }}>
         {linhas.map((linha) => (
           <li key={linha.id} className="banca__item">
             <a className="banca__link" href={`#linha-${linha.id}`}>

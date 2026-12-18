@@ -91,3 +91,21 @@
     margin: var(--esp-3);
   }
 }
+
+/* Entrada (useEntrada): os requadros surgem na folha em ordem de leitura. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pagina-hq__item[data-entrada='espera'] .requadro {
+    opacity: 0;
+  }
+
+  .pagina-hq__item[data-entrada='vista'] .requadro {
+    animation: requadro-entra 400ms ease-out var(--entrada-atraso, 0ms) backwards;
+  }
+}
+
+@keyframes requadro-entra {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+}
