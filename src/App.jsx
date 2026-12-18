@@ -1,5 +1,7 @@
 import { linhas, textos } from './data/menu.js'
+import CartDrawer from './components/CartDrawer.jsx'
 import Header from './components/Header.jsx'
+import { CartProvider } from './context/CartContext.jsx'
 import Hero from './sections/Hero.jsx'
 import Colecao from './sections/Colecao.jsx'
 import Linha from './sections/Linha.jsx'
@@ -10,7 +12,7 @@ import Footer from './sections/Footer.jsx'
 
 export default function App() {
   return (
-    <>
+    <CartProvider>
       <a className="pular" href="#conteudo">
         {textos.pularParaConteudo}
       </a>
@@ -30,6 +32,7 @@ export default function App() {
         <OndeEstamos />
       </main>
       <Footer />
-    </>
+      <CartDrawer />
+    </CartProvider>
   )
 }

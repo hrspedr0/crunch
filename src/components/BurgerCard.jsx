@@ -1,8 +1,9 @@
 import { formatarPreco, textos } from '../data/menu.js'
 
-// "Adicionar" ainda não faz nada: o carrinho chega no Degrau 5.
+// Card de apresentação: quem usa decide o que "Adicionar" faz (`aoAdicionar(item)`).
+// Linha e Extras ligam ao carrinho; o styleguide passa nada.
 // `selo`: texto curto de destaque (ex.: Batata dos 4 Molhos nos Extras).
-export default function BurgerCard({ item, selo }) {
+export default function BurgerCard({ item, selo, aoAdicionar }) {
   return (
     <article className={selo ? 'burger-card burger-card--destaque' : 'burger-card'}>
       <h4 className="burger-card__nome">{item.nome}</h4>
@@ -12,7 +13,12 @@ export default function BurgerCard({ item, selo }) {
         <p className="preco">
           <data value={(item.preco / 100).toFixed(2)}>{formatarPreco(item.preco)}</data>
         </p>
-        <button type="button" className="botao" aria-label={textos.adicionarRotulo(item.nome)}>
+        <button
+          type="button"
+          className="botao"
+          aria-label={textos.adicionarRotulo(item.nome)}
+          onClick={aoAdicionar && (() => aoAdicionar(item))}
+        >
           {textos.adicionar}
         </button>
       </div>

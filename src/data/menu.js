@@ -29,6 +29,78 @@ export const textos = {
   carrinho: {
     botao: 'Carrinho',
     itens: (n) => (n === 1 ? '1 item' : `${n} itens`),
+    adicionado: (nome) => `${nome} adicionado ao pedido.`,
+    removido: (nome) => `${nome} removido do pedido.`,
+    // Gaveta
+    titulo: 'Seu pedido',
+    fechar: 'Fechar',
+    fecharRotulo: 'Fechar o carrinho',
+    vazio: 'Nenhum lanche por aqui ainda.',
+    vazioDica: 'Escolha uma revista e toque em "Adicionar".',
+    verCardapio: 'Ver o cardápio',
+    listaRotulo: 'Itens do pedido',
+    quantidade: 'Quantidade',
+    diminuir: (nome) => `Diminuir a quantidade de ${nome}`,
+    aumentar: (nome) => `Aumentar a quantidade de ${nome}`,
+    remover: 'Remover',
+    removerRotulo: (nome) => `Remover ${nome} do pedido`,
+    observacao: 'Observação',
+    observacaoDica: 'Ex.: sem cebola, sabor do refri',
+    total: 'Total',
+    // Dados do cliente
+    dadosTitulo: 'Seus dados',
+    nome: 'Seu nome',
+    recebimento: 'Como quer receber?',
+    modos: { retirada: 'Retirada no balcão', entrega: 'Entrega' },
+    endereco: 'Endereço de entrega',
+    enderecoDica: 'Rua, número, complemento e bairro.',
+    taxaEntrega: 'A taxa de entrega é combinada no WhatsApp.',
+    pagamento: 'Como quer pagar?',
+    // O cartão é passado na hora de receber: o rótulo acompanha retirada/entrega.
+    pagamentos: {
+      pix: () => 'Pix',
+      cartao: (modo) => (modo === 'entrega' ? 'Cartão na entrega' : 'Cartão na retirada'),
+      dinheiro: () => 'Dinheiro',
+    },
+    troco: 'Troco para quanto?',
+    trocoDica: 'Opcional. Ex.: 100',
+    erroPagamento: 'Escolha a forma de pagamento.',
+    erroTroco: 'Use só o valor, como 100 ou 100,50.',
+    erroTrocoMenor: (total) => `O valor precisa cobrir o total de ${total}.`,
+    erroNome: 'Diga seu nome para chamarmos você.',
+    erroEndereco: 'Para entrega, precisamos do endereço.',
+    pedir: 'Pedir pelo WhatsApp',
+    privacidade: 'Seus dados ficam só neste aparelho e vão apenas na mensagem do WhatsApp.',
+    // Esvaziar (com confirmação) e depois de pedir
+    esvaziar: 'Esvaziar carrinho',
+    esvaziarPergunta: 'Tirar todos os itens do carrinho?',
+    esvaziarSim: 'Sim, esvaziar',
+    cancelar: 'Cancelar',
+    esvaziado: 'Carrinho esvaziado.',
+    enviadoTitulo: 'Pedido enviado?',
+    enviadoTexto: 'Se a mensagem não foi enviada, volte ao pedido: seus itens continuam aqui.',
+    novoPedido: 'Começar novo pedido',
+    // Modo demonstração (sem número configurado)
+    demoTitulo: 'Modo demonstração',
+    demoTexto:
+      'Este site é um portfólio e não tem um WhatsApp de verdade. Esta é a mensagem que seria enviada:',
+    demoMensagemRotulo: 'Mensagem do pedido',
+    copiar: 'Copiar mensagem',
+    copiado: 'Mensagem copiada.',
+    erroCopiar: 'Não deu para copiar. Selecione o texto e copie à mão.',
+    voltar: 'Voltar ao pedido',
+    // Mensagem do WhatsApp (*negrito* e _itálico_ são formatação do WhatsApp)
+    mensagem: {
+      titulo: 'Pedido Crunch!',
+      nome: 'Nome',
+      retirada: 'Retirada no balcão',
+      entrega: 'Entrega',
+      pagamento: 'Pagamento',
+      troco: (valor) => `troco para ${valor}`,
+      obs: 'Obs.',
+      total: 'Total',
+      taxa: 'Taxa de entrega a combinar.',
+    },
   },
   hero: {
     cta: 'Ver a coleção',
@@ -77,7 +149,8 @@ export const textos = {
   },
 }
 
-// PENDENTE: cidade/UF e número do WhatsApp (Pedro fornece).
+// PENDENTE: cidade/UF (Pedro fornece).
+// O número do WhatsApp NÃO fica aqui: vem de VITE_WHATSAPP no .env.local (ver .env.example).
 export const local = {
   endereco: ['Rua das Onomatopeias, 7', 'Centro — Cidade/UF'],
   horarios: [
@@ -85,8 +158,8 @@ export const local = {
     { dias: 'Segunda', horas: 'fechado' },
   ],
   whatsapp: {
-    numero: '', // só dígitos, com DDI e DDD (ex.: 55119...). Número só para testes.
-    texto: 'WhatsApp a definir',
+    texto: 'Pedir pelo WhatsApp',
+    semNumero: 'Pedidos pelo carrinho (modo demonstração)',
   },
 }
 
@@ -315,5 +388,6 @@ export const extras = [
   },
 ]
 
+// O espaço depois de "R$" é sempre não separável (nem todo navegador garante isso sozinho).
 export const formatarPreco = (centavos) =>
-  (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+  (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/\s/g, '\u00A0')
