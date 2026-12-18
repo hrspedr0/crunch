@@ -1,0 +1,80 @@
+/* Onde estamos: dados em papel liso e o mapa num quadro de HQ.
+   Celular: uma coluna. A partir de 48rem de seção: dados à esquerda, mapa à direita. */
+
+.onde {
+  border-top: var(--traco) solid var(--nanquim);
+}
+
+.onde__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-7);
+}
+
+.onde__dados {
+  container-type: inline-size;
+  display: grid;
+  align-content: start;
+  gap: var(--esp-6);
+}
+
+.onde__bloco {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-2);
+}
+
+.onde__bloco h3 {
+  font-size: var(--titulo-4);
+}
+
+.onde address {
+  font-style: normal;
+}
+
+.onde address span {
+  display: block;
+}
+
+.onde__horarios {
+  width: 100%;
+  max-width: 24rem;
+  margin: 0;
+}
+
+.onde__horarios > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--esp-4);
+  padding-block: var(--esp-2);
+  border-bottom: var(--traco-fino) solid var(--nanquim);
+}
+
+.onde__horarios dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.onde__pedir {
+  margin-top: var(--esp-2);
+}
+
+.onde__mapa {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-3);
+  margin: 0;
+}
+
+.onde__mapa figcaption {
+  font-size: var(--texto-p);
+  font-style: italic;
+}
+
+@container (min-width: 48rem) {
+  .onde__grade {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+  }
+}

@@ -1,0 +1,128 @@
+/* Link no rodapé noir: mostarda porque é clicável. */
+.privacidade__abrir {
+  min-height: 44px;
+  padding: 0 var(--esp-1);
+  border: 0;
+  background: none;
+  color: var(--mostarda); /* 9,3:1 sobre o noir */
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.privacidade__abrir:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* A página atrás não rola enquanto a política está aberta. */
+html:has(.privacidade[open]) {
+  overflow: hidden;
+}
+
+/* Título e "Fechar" fixos; só o texto rola. */
+.privacidade {
+  width: min(100% - 2 * var(--esp-4), 38rem);
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--esp-4));
+  padding: 0;
+  border: var(--traco) solid var(--nanquim);
+  background: none;
+  text-align: left;
+}
+
+.privacidade[open] {
+  display: flex;
+}
+
+.privacidade::backdrop {
+  background-color: rgb(20 20 20 / 0.65);
+}
+
+.privacidade__painel {
+  container-type: inline-size;
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+.privacidade__painel > h2 {
+  padding: var(--esp-4);
+  border-bottom: var(--traco) solid var(--nanquim);
+  font-size: clamp(1.375rem, 6.5cqi, 2rem);
+}
+
+.privacidade__texto {
+  display: grid;
+  gap: var(--esp-5);
+  padding: var(--esp-5) var(--esp-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.privacidade__texto:focus-visible {
+  outline-offset: -3px;
+}
+
+.privacidade__texto h3 {
+  margin-bottom: var(--esp-1);
+  font-size: var(--texto-g);
+}
+
+.privacidade__resumo {
+  font-size: var(--texto-g);
+  font-weight: 700;
+}
+
+.privacidade__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4) var(--esp-4);
+  border-top: var(--traco) solid var(--nanquim);
+}
+
+.privacidade__fechar {
+  margin-left: auto;
+}
+
+/* Ação secundária: sublinhado ketchup (como texto, ketchup sobre creme não dá contraste). */
+.privacidade__link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nanquim);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline 2px var(--ketchup);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.privacidade__link:hover {
+  text-decoration-thickness: 4px;
+}
+
+.privacidade__confirmar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3) var(--esp-4);
+}
+
+.privacidade__confirmar p {
+  flex-basis: 100%;
+  font-weight: 700;
+}
+
+.privacidade__aviso {
+  flex: 1 1 14rem;
+  font-weight: 700;
+}
+
+.privacidade__aviso:focus {
+  outline: none; /* recebe foco só por programa */
+}

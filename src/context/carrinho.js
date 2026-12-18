@@ -70,6 +70,9 @@ export function reducerCarrinho(estado, acao) {
     // Nome, endereço e pagamento ficam para o próximo pedido; o troco é deste.
     case 'esvaziar':
       return { itens: [], cliente: { ...estado.cliente, troco: '' } }
+    // Política de privacidade: volta ao zero, inclusive os dados do cliente.
+    case 'apagar':
+      return estadoInicial
     case 'observacao':
       return {
         ...estado,
@@ -122,7 +125,9 @@ export function carregarCarrinho() {
 
 export function salvarCarrinho(estado) {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify(estado))
+    // Nada a guardar: a chave sai do aparelho em vez de ficar lá vazia.
+    if (estado === estadoInicial) localStorage.removeItem(CHAVE)
+    else localStorage.setItem(CHAVE, JSON.stringify(estado))
   } catch {
     // Navegação privada ou cota cheia: o carrinho só não sobrevive ao recarregar.
   }

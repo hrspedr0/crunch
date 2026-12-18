@@ -1,0 +1,93 @@
+/* Sobre: página de HQ. A folha é papel creme; a sarjeta é o vão da grade.
+   Celular: 1 requadro por linha. A partir de 44rem de seção: 2 por linha, em
+   larguras alternadas (largo/estreito, estreito/largo). */
+
+.pagina-hq {
+  --sarjeta: var(--esp-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sarjeta);
+  margin: var(--esp-6) 0 0;
+  padding: var(--sarjeta);
+  background-color: var(--creme);
+  box-shadow: 5px 5px 0 var(--tema-sombra);
+  list-style: none;
+}
+
+.pagina-hq__item {
+  display: grid;
+  min-width: 0;
+}
+
+/* O desenho ocupa o espaço que sobra do recordatório, então nunca fica coberto. O fundo
+   da cena passa da viewBox e preenche o requadro inteiro, inclusive atrás da legenda. */
+.requadro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border: var(--traco) solid var(--nanquim);
+}
+
+.pagina-hq__item:nth-child(even) .requadro {
+  flex-direction: column-reverse;
+}
+
+.requadro__cena {
+  flex: 1 0 auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  overflow: visible;
+}
+
+/* Recordatório: caixa do narrador. Papel, não mostarda (mostarda é só clicável). */
+.recordatorio {
+  position: relative; /* por cima do fundo da cena e da textura impressa */
+  z-index: 1;
+  align-self: flex-start;
+  max-width: 32ch;
+  margin: var(--esp-2);
+  padding: var(--esp-2) var(--esp-3);
+  border: var(--traco-fino) solid var(--nanquim);
+  background-color: var(--creme);
+  color: var(--nanquim); /* 15,4:1 */
+  box-shadow: var(--sombra-p);
+  font-family: var(--fonte-balao);
+  font-size: var(--texto-p);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-wrap: pretty;
+}
+
+.pagina-hq__item:nth-child(even) .recordatorio {
+  align-self: flex-end;
+}
+
+@container (min-width: 44rem) {
+  .pagina-hq {
+    --sarjeta: var(--esp-4);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .pagina-hq__item {
+    grid-column: span 2;
+  }
+
+  .pagina-hq__item:nth-child(4n + 1),
+  .pagina-hq__item:nth-child(4n) {
+    grid-column: span 3;
+  }
+
+  .requadro__cena {
+    height: clamp(13rem, 27cqi, 19rem);
+    aspect-ratio: auto;
+  }
+
+  .recordatorio {
+    margin: var(--esp-3);
+  }
+}

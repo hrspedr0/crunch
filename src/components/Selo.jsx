@@ -25,7 +25,7 @@ export default function Selo({ tamanho = 140 }) {
         <path id={`${id}-baixo`} d="M 16,80 A 64,64 0 0 0 144,80" />
         <filter id={`${id}-tinta`}>
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
-          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.5" />
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" />
           <feComposite in="SourceGraphic" operator="in" />
         </filter>
       </defs>

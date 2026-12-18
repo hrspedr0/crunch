@@ -26,6 +26,10 @@ export function CartProvider({ children }) {
   const mudarQuantidade = useCallback((id, quantidade) => dispatch({ tipo: 'quantidade', id, quantidade }), [])
   const remover = useCallback((id) => dispatch({ tipo: 'remover', id }), [])
   const esvaziar = useCallback(() => dispatch({ tipo: 'esvaziar' }), [])
+  const apagarDados = useCallback(() => {
+    dispatch({ tipo: 'apagar' })
+    setUltimaAdicao(null)
+  }, [])
   const mudarObservacao = useCallback((id, texto) => dispatch({ tipo: 'observacao', id, texto }), [])
   const mudarCliente = useCallback((dados) => dispatch({ tipo: 'cliente', dados }), [])
   const abrir = useCallback(() => setAberto(true), [])
@@ -42,12 +46,13 @@ export function CartProvider({ children }) {
       mudarQuantidade,
       remover,
       esvaziar,
+      apagarDados,
       mudarObservacao,
       mudarCliente,
       abrir,
       fechar,
     }),
-    [pedido, ultimaAdicao, aberto, adicionar, mudarQuantidade, remover, esvaziar, mudarObservacao, mudarCliente, abrir, fechar],
+    [pedido, ultimaAdicao, aberto, adicionar, mudarQuantidade, remover, esvaziar, apagarDados, mudarObservacao, mudarCliente, abrir, fechar],
   )
 
   return <CarrinhoContext.Provider value={valor}>{children}</CarrinhoContext.Provider>

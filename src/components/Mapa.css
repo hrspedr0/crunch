@@ -1,0 +1,58 @@
+/* Mapa ilustrado. As ruas são o próprio papel. Textos em unidades da viewBox (480):
+   no celular de 360 px a escala é 0,68, então 21 vira ~14 px. */
+
+.mapa {
+  position: relative;
+  isolation: isolate;
+  border: var(--traco) solid var(--nanquim);
+  background-color: var(--branco);
+  box-shadow: var(--sombra);
+}
+
+.mapa svg {
+  width: 100%;
+  height: auto;
+}
+
+.mapa .mapa__letreiro {
+  position: absolute;
+  inset: 0;
+}
+
+.mapa__traco {
+  stroke: var(--nanquim);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+.mapa__faixa {
+  stroke-width: 7;
+}
+
+.mapa__x {
+  fill: none;
+  stroke: var(--nanquim);
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.mapa text {
+  /* Halo da cor da rua: as letras ficam sobre papel liso, não sobre a textura. */
+  stroke: var(--branco);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  fill: var(--nanquim);
+  font-family: var(--fonte-balao);
+  font-size: 21px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mapa .mapa__rua--menor {
+  font-size: 19px;
+}
+
+.mapa .mapa__marcador {
+  font-size: 27px;
+}
