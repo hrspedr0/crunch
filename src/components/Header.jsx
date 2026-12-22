@@ -35,7 +35,14 @@ export default function Header() {
         data-escondido={logoDoHeroVisivel}
         tabIndex={logoDoHeroVisivel ? -1 : undefined}
       >
-        <img src={marca.logo.src} width={marca.logo.largura} height={marca.logo.altura} alt={marca.nome} />
+        <img
+          src={marca.logo.src}
+          srcSet={marca.logo.srcset}
+          sizes="(min-width: 48rem) 5.25rem, 3.5rem"
+          width={marca.logo.largura}
+          height={marca.logo.altura}
+          alt={marca.nome}
+        />
       </a>
 
       <nav className="cabecalho__nav" aria-label={navegacao.rotulo} data-aberto={menuAberto}>

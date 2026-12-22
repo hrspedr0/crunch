@@ -16,6 +16,9 @@ const TEXTURA_DO_PALCO = {
   infantil: 'textura-reticula',
 }
 
+// Largura da capa (Linha.css): 20rem, ou 24rem na página dupla; menos em tela estreita.
+const TAMANHO_NA_LINHA = '(min-width: 56rem) 24rem, (min-width: 25.5rem) 20rem, calc(100vw - 5.5rem)'
+
 // Moldura extra da capa (utilitários de textures.css).
 const MOLDURA_DA_CAPA = {
   punk: 'borda-rasgada',
@@ -45,7 +48,7 @@ export default function Linha({ linha }) {
           </header>
 
           <div className={`linha__palco ${TEXTURA_DO_PALCO[linha.id] ?? ''}`.trim()}>
-            <Capa capa={linha.capa} className={`linha__capa ${MOLDURA_DA_CAPA[linha.id] ?? ''}`.trim()} />
+            <Capa capa={linha.capa} sizes={TAMANHO_NA_LINHA} className={`linha__capa ${MOLDURA_DA_CAPA[linha.id] ?? ''}`.trim()} />
           </div>
 
           <div className="linha__historia">

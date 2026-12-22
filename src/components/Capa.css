@@ -1,16 +1,11 @@
-/* Capa recortada: a janela tem a proporção do recorte e a foto inteira desliza por trás. */
+/* Capa: a janela tem a proporção da imagem; a imagem a preenche. */
 .capa {
-  position: relative;
   display: block;
   aspect-ratio: var(--capa-proporcao);
   overflow: hidden;
 }
 
 .capa img {
-  position: absolute;
-  top: var(--capa-y);
-  left: var(--capa-x);
-  width: var(--capa-largura);
-  max-width: none;
-  height: auto;
+  width: 100%;
+  height: 100%;
 }

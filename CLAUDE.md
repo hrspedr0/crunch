@@ -10,7 +10,7 @@
 - React + Vite. CSS puro com variáveis: um arquivo CSS por componente/seção, ao lado do JSX (`Hero.jsx` + `Hero.css`), importado pelo próprio componente. Estilos globais só em `src/styles` (tokens, temas, texturas, base). Sem Tailwind, UI kits ou libs de animação sem pedir antes.
 - Estado do carrinho: Context + useReducer, persistido em localStorage.
 - Envio do pedido: link `https://wa.me/<número>?text=<mensagem codificada>`. Nada é enviado a servidor.
-- Deploy: Vercel ou Netlify.
+- Deploy: Vercel (cada push na `main` publica).
 
 ## Estrutura de pastas
 ```
@@ -21,7 +21,7 @@ crunch/
 │   ├── hero/         # cena noir do hero (desktop 16:9 e mobile 9:16) em WebP
 │   ├── fontes/       # woff2 licenciadas
 │   └── (raiz)        # favicon.svg, favicon-32.png, apple-touch-icon.png, og.jpg
-├── scripts/          # utilitários de imagem em Node (recorte-logo, favicon, og)
+├── scripts/          # utilitários de imagem em Node (webp, recorte-logo, favicon, og)
 ├── src/
 │   ├── components/   # Header, CartDrawer, BurgerCard, Balao, Selo... (cada um com seu .css)
 │   ├── sections/     # Hero, Colecao, Linha, Sobre, OndeEstamos, Footer (cada uma com seu .css)
@@ -50,7 +50,7 @@ crunch/
 - Trabalhar um degrau do PLAN.md por vez; não adiantar degraus.
 - HTML semântico; contraste mínimo 4,5:1; alt em imagens com conteúdo; foco visível.
 - Respeitar `prefers-reduced-motion` em toda animação.
-- Imagens em WebP com width/height e lazy loading abaixo da dobra. Gerar com `npm run webp` (JPG → WebP em capas, logos e hero) e `npm run logo:recorte` (logo oficial com fundo transparente, provisório até o SVG). Exceções: ícones em PNG (`npm run favicon`, a partir do `favicon.svg`) e prévia do link em JPEG (`npm run og`).
+- Imagens em WebP com width/height e lazy loading abaixo da dobra. Gerar com `npm run webp` (JPG → WebP do hero e das capas, nas larguras do `srcset`) e `npm run logo:recorte` (logo oficial com fundo transparente, provisório até o SVG). Os JPG ficam em `public/` só como fonte: o build os tira do deploy. Exceções: ícones em PNG (`npm run favicon`, a partir do `favicon.svg`) e prévia do link em JPEG (`npm run og`).
 - Conteúdo (lanches, preços, textos) só em `src/data/menu.js`, nunca fixo nos componentes.
 - Não usar personagens, logos ou selos reais de terceiros (Comics Code, editoras etc.).
 - Não criar arquivos fora da estrutura acima sem perguntar.
