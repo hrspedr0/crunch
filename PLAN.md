@@ -27,7 +27,7 @@
 | --- | --- | --- | --- |
 | Logo oficial + 4 variações em SVG/PNG transparente | Pedro (vetorizar) | — | Parcial — recorte provisório com fundo transparente só do oficial (`npm run logo:recorte` → `logos/logo-oficial-recorte-{240,480,720}.webp`, usado no cabeçalho, no hero e no rodapé); as 4 variações ficam só nos JPG originais (não usadas no site); falta vetorizar |
 | Ícone reduzido (explosão com "C" mordido) | Claude (desenho) → Pedro aprova | — | Pronto (aprovado; `public/favicon.svg`) |
-| 4 capas finais (textos e selo corrigidos) em WebP | Pedro | — | Parcial — WebP gerados das capas atuais pelo `npm run webp`, já recortados na revista e em 288/576/768 px (noir em P&B; recortes em `scripts/webp.mjs`). Pop e infantil ainda trazem o selo "Comics Code Authority" e a punk um selo parecido (proibido pelo CLAUDE.md); a pop tem texto em inglês. Corrigir antes de publicar |
+| 4 capas finais (textos e selo corrigidos) em WebP | Pedro | — | Pronto — pop, infantil e punk com o selo próprio "Aprovado pela Autoridade do Sabor" no lugar do selo de terceiros, e a pop com "Combate o crime com sabor!" no lugar do texto em inglês. WebP pelo `npm run webp`, recortados na revista e em 288/576/768 px (noir em P&B; recortes em `scripts/webp.mjs`, conferidos nas capas novas) |
 | Imagem do hero (cena noir com neon) | Pedro (prompt já existe) | — | Pronto — `public/hero` (desktop 16:9 em 1280/1920/2576 px e mobile 9:16 em 720/1080/1449 px), WebP pelo `npm run webp` |
 | Cardápio: 3 lanches por linha + batatas e refrigerantes, preços fictícios | Pedro + Claude | — | Pronto (`src/data/menu.js`) |
 | Textos: slogan, narrações, "Sobre", descrições dos molhos, textos alternativos (hero e capas) | Claude (rascunho) → Pedro aprova | — | Pronto (aprovados em `menu.js`) |
