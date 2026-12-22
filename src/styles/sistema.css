@@ -1,4 +1,4 @@
-/* Ponto de entrada do sistema de design (site e styleguide). O CSS de cada seção
+/* Ponto de entrada do sistema de design. O CSS de cada seção
    fica ao lado do componente (sections/*.css, components/*.css). */
 @import './fontes.css';
 @import './tokens.css';

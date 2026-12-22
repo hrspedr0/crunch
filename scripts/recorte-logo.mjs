@@ -1,8 +1,12 @@
 // Recorte provisório do logo oficial (fundo creme -> transparente) até o SVG vetorizado.
 // Só o creme ligado às bordas vira transparente (flood fill); na borda da tinta o alfa
 // é suave e a cor é "desmisturada" do creme, para não sobrar halo claro no fundo escuro.
-// Uso: npm run logo:recorte  (ou: node scripts/recorte-logo.mjs <entrada> <saida.webp>)
+// Larguras do srcset: cabeçalho (84 px → 240), rodapé e hero no celular (~180-230 px → 480)
+// e hero no desktop (até 360 px → 720).
+// Uso: npm run logo:recorte  (ou: node scripts/recorte-logo.mjs <entrada> <saida.webp>; sai saida-240.webp etc.)
 import sharp from 'sharp'
+
+const LARGURAS = [240, 480, 720]
 
 const [
   ,
@@ -57,10 +61,16 @@ const [
     out[i * 4 + 3] = Math.round(a * 255)
   }
 
-  const info2 = await sharp(out, { raw: { width: W, height: H, channels: 4 } })
+  const recortado = await sharp(out, { raw: { width: W, height: H, channels: 4 } })
     .trim({ threshold: 0 })
-    .resize({ width: 1000 })
-    .webp({ quality: 86, alphaQuality: 90 })
-    .toFile(saida)
-  console.log(entrada, '->', saida, `${info2.width}x${info2.height}`, `${Math.round(info2.size / 1024)} KB`)
+    .png()
+    .toBuffer()
+  for (const largura of LARGURAS) {
+    const arquivo = saida.replace(/\.webp$/, `-${largura}.webp`)
+    const info2 = await sharp(recortado)
+      .resize({ width: largura })
+      .webp({ quality: 86, alphaQuality: 90, effort: 6 })
+      .toFile(arquivo)
+    console.log(entrada, '->', arquivo, `${info2.width}x${info2.height}`, `${Math.round(info2.size / 1024)} KB`)
+  }
 }

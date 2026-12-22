@@ -10,7 +10,14 @@ export const marca = {
   seloAnel: ['Aprovado pela', 'Autoridade do Sabor'], // metade de cima e de baixo do carimbo
   aviso: 'A Crunch! é uma hamburgueria fictícia, criada para um projeto de portfólio.',
   // PROVISÓRIO: recorte do JPG (`npm run logo:recorte`) até o logo vetorizado chegar.
-  logo: { src: '/logos/logo-oficial-recorte.webp', largura: 1000, altura: 723 },
+  // `sizes` fica em cada componente (o logo aparece em 3 tamanhos: cabeçalho, hero e rodapé).
+  logo: {
+    src: '/logos/logo-oficial-recorte-720.webp',
+    srcset:
+      '/logos/logo-oficial-recorte-240.webp 240w, /logos/logo-oficial-recorte-480.webp 480w, /logos/logo-oficial-recorte-720.webp 720w',
+    largura: 720,
+    altura: 520,
+  },
 }
 
 // Título, descrição e prévia do link. Entram no HTML pelo vite.config.js (o endereço do site
@@ -122,9 +129,25 @@ export const textos = {
     cta: 'Ver a coleção',
     imagemAlt:
       'Esquina da cidade numa noite de chuva. A vitrine da Crunch! é a única luz acesa, e um hambúrguer brilha sob a luminária.',
+    // `npm run webp`. É o LCP: o vite.config.js põe um preload de cada versão no HTML,
+    // com o mesmo media/srcset/sizes, para o download começar antes do JavaScript.
+    // `media` é a mesma consulta do Hero.css; `sizes` acompanha a largura do quadro.
     imagens: {
-      desktop: { src: '/hero/hero-desktop.webp', largura: 2576, altura: 1449 },
-      mobile: { src: '/hero/hero-mobile.webp', largura: 1449, altura: 2576 },
+      desktop: {
+        src: '/hero/hero-desktop-1280.webp',
+        srcset: '/hero/hero-desktop-1280.webp 1280w, /hero/hero-desktop-1920.webp 1920w, /hero/hero-desktop-2576.webp 2576w',
+        sizes: '(min-width: 93rem) 90rem, calc(100vw - 3rem)',
+        largura: 2576,
+        altura: 1449,
+      },
+      mobile: {
+        media: '(max-width: 47.99rem) and (orientation: portrait)',
+        src: '/hero/hero-mobile-720.webp',
+        srcset: '/hero/hero-mobile-720.webp 720w, /hero/hero-mobile-1080.webp 1080w, /hero/hero-mobile-1449.webp 1449w',
+        sizes: 'calc(100vw - 1.5rem)',
+        largura: 1449,
+        altura: 2576,
+      },
     },
   },
   colecao: {
@@ -252,12 +275,12 @@ export const linhas = [
     estilo: 'Noir',
     balao: 'sussurro',
     // Na banca, a capa do noir é a P&B (só o produto em cor).
-    // recorte: a revista dentro da foto, em px da imagem (sem o fundo em volta).
+    // Capas: `npm run webp` já corta o fundo da foto em volta da revista.
     capa: {
-      src: '/capas/capa-noir-prova-n7-pb.webp',
-      largura: 1752,
-      altura: 2336,
-      recorte: { x: 108, y: 120, largura: 1528, altura: 2127 },
+      src: '/capas/capa-noir-prova-n7-pb-768.webp',
+      srcset: '/capas/capa-noir-prova-n7-pb-288.webp 288w, /capas/capa-noir-prova-n7-pb-576.webp 576w, /capas/capa-noir-prova-n7-pb-768.webp 768w',
+      largura: 768,
+      altura: 1069,
       alt: 'Capa em preto e branco de Prova Nº\u00A07: o Detetive Fumaça, de chapéu e sobretudo, segura a garrafa do molho, a única coisa em cor.',
     },
     personagem: {
@@ -297,10 +320,10 @@ export const linhas = [
     estilo: 'Punk',
     balao: 'grito',
     capa: {
-      src: '/capas/capa-punk-ruiva-pimenta.webp',
-      largura: 1632,
-      altura: 2476,
-      recorte: { x: 16, y: 20, largura: 1600, altura: 2436 },
+      src: '/capas/capa-punk-ruiva-pimenta-768.webp',
+      srcset: '/capas/capa-punk-ruiva-pimenta-288.webp 288w, /capas/capa-punk-ruiva-pimenta-576.webp 576w, /capas/capa-punk-ruiva-pimenta-768.webp 768w',
+      largura: 768,
+      altura: 1169,
       alt: 'Capa de Ruiva Pimenta: a punk de moicano vermelho salta com a guitarra numa mão e a garrafa do molho Grito na outra.',
     },
     personagem: {
@@ -340,10 +363,10 @@ export const linhas = [
     estilo: 'Pop',
     balao: 'fala',
     capa: {
-      src: '/capas/capa-pop-kapow.webp',
-      largura: 1752,
-      altura: 2336,
-      recorte: { x: 186, y: 124, largura: 1380, altura: 2109 },
+      src: '/capas/capa-pop-kapow-768.webp',
+      srcset: '/capas/capa-pop-kapow-288.webp 288w, /capas/capa-pop-kapow-576.webp 576w, /capas/capa-pop-kapow-768.webp 768w',
+      largura: 768,
+      altura: 1174,
       alt: 'Capa de As Aventuras de Kapow!: o herói de máscara e capa vermelha ergue a garrafa do molho Kapow!.',
     },
     personagem: {
@@ -384,10 +407,10 @@ export const linhas = [
     estilo: 'Infantil',
     balao: 'pensamento',
     capa: {
-      src: '/capas/capa-infantil-pipo.webp',
-      largura: 1752,
-      altura: 2336,
-      recorte: { x: 207, y: 214, largura: 1314, altura: 1968 },
+      src: '/capas/capa-infantil-pipo-768.webp',
+      srcset: '/capas/capa-infantil-pipo-288.webp 288w, /capas/capa-infantil-pipo-576.webp 576w, /capas/capa-infantil-pipo-768.webp 768w',
+      largura: 768,
+      altura: 1150,
       alt: 'Capa de As Aventuras de Pipo: o menino de óculos de aviador abraça a garrafa do molho Nuvem e sonha que voa.',
     },
     personagem: {

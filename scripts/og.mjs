@@ -19,7 +19,7 @@ const NANQUIM = '#141414'
 const CREME = '#f4ead5'
 
 // Recorte da cena: sem a moldura de papel e mais perto da vitrine, para o hambúrguer aparecer.
-const cena = await sharp('public/hero/hero-desktop.webp')
+const cena = await sharp('public/hero/hero-desktop.jpg') // o original, sem a perda do WebP
   .extract({ left: 330, top: 190, width: 2000, height: 1050 })
   .resize(L, A)
   .toBuffer()

@@ -13,7 +13,7 @@ const proximoEstouro = () => {
 }
 
 // Card de apresentação: quem usa decide o que "Adicionar" faz (`aoAdicionar(item)`).
-// Linha e Extras ligam ao carrinho; o styleguide passa nada.
+// Linha e Extras ligam ao carrinho.
 // `selo`: texto curto de destaque (ex.: Batata dos 4 Molhos nos Extras).
 export default function BurgerCard({ item, selo, aoAdicionar }) {
   const [estouro, setEstouro] = useState(null)

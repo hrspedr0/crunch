@@ -12,6 +12,8 @@ export default function Footer() {
         <img
           className="rodape__logo"
           src={marca.logo.src}
+          srcSet={marca.logo.srcset}
+          sizes="11rem"
           width={marca.logo.largura}
           height={marca.logo.altura}
           alt={marca.nome}

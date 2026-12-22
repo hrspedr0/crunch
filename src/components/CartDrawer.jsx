@@ -21,7 +21,7 @@ import './CartDrawer.css'
 
 // Gaveta lateral do carrinho. <dialog> modal: o resto da página fica inerte (o foco
 // não sai daqui), Esc fecha e o foco volta para quem abriu.
-// Sem VITE_WHATSAPP, "Pedir" mostra a mensagem num quadro com "Copiar" (modo demonstração).
+// Sem VITE_WHATSAPP, "Pedir" mostra a mensagem num balão de WhatsApp com "Copiar" (modo demonstração).
 export default function CartDrawer() {
   const t = textos.carrinho
   const carrinho = useCarrinho()
@@ -522,23 +522,48 @@ function PedidoEnviado({ aoVoltar, aoRecomecar }) {
   )
 }
 
+// *negrito* e _itálico_ do WhatsApp aplicados, linha a linha (como o aplicativo faz,
+// a marcação não atravessa quebra de linha). O resto do texto passa como está.
+const MARCACAO = /(\*[^*\n]+\*|_[^_\n]+_)/g
+
+function MensagemFormatada({ texto }) {
+  return texto.split(MARCACAO).map((parte, i) => {
+    if (i % 2 === 0) return parte
+    // Uma marcação dentro da outra também vale (observação em itálico com *negrito*).
+    const miolo = <MensagemFormatada texto={parte.slice(1, -1)} />
+    return parte[0] === '*' ? <strong key={i}>{miolo}</strong> : <em key={i}>{miolo}</em>
+  })
+}
+
+const horaAgora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+
+// A prévia mostra a mensagem como chegaria no WhatsApp; o texto cru (com * e _) só vai
+// para "Copiar mensagem". Sem a API de cópia, o texto cru aparece num campo já selecionado.
 function ModoDemonstracao({ mensagem, aoVoltar, aoRecomecar }) {
   const t = textos.carrinho
   const id = useId()
   const refTitulo = useRef(null)
   const refTexto = useRef(null)
   const [status, setStatus] = useState('')
+  const [copiaManual, setCopiaManual] = useState(false)
+  const [hora] = useState(horaAgora)
 
   // A vista troca de conteúdo: o foco vai para o título dela.
   useEffect(() => refTitulo.current?.focus(), [])
+
+  // O campo de cópia manual acabou de aparecer: seleciona o texto para copiar à mão.
+  useEffect(() => {
+    if (copiaManual) refTexto.current?.select()
+  }, [copiaManual])
 
   const copiar = async () => {
     try {
       await navigator.clipboard.writeText(mensagem)
       setStatus(t.copiado)
     } catch {
-      // Sem a API (http sem TLS, navegador antigo): seleciona para copiar à mão.
-      refTexto.current?.select()
+      // Sem a API (http sem TLS, navegador antigo).
+      if (copiaManual) refTexto.current?.select()
+      setCopiaManual(true)
       setStatus(t.erroCopiar)
     }
   }
@@ -550,17 +575,21 @@ function ModoDemonstracao({ mensagem, aoVoltar, aoRecomecar }) {
           {t.demoTitulo}
         </h3>
         <p>{t.demoTexto}</p>
-        <label className="sr-only" htmlFor={`${id}-mensagem`}>
-          {t.demoMensagemRotulo}
-        </label>
-        <textarea
-          ref={refTexto}
-          id={`${id}-mensagem`}
-          className="gaveta__mensagem"
-          readOnly
-          rows={Math.min(16, mensagem.split('\n').length + 1)}
-          value={mensagem}
-        />
+
+        <figure className="whats" aria-labelledby={`${id}-mensagem-rotulo`}>
+          <figcaption id={`${id}-mensagem-rotulo`} className="sr-only">
+            {t.demoMensagemRotulo}
+          </figcaption>
+          <div className="whats__balao">
+            <p className="whats__texto">
+              <MensagemFormatada texto={mensagem} />
+            </p>
+            <p className="whats__hora" aria-hidden="true">
+              {hora} <span className="whats__visto">✓✓</span>
+            </p>
+          </div>
+        </figure>
+
         <div className="gaveta__copiar">
           <button type="button" className="botao" onClick={copiar}>
             {t.copiar}
@@ -569,6 +598,22 @@ function ModoDemonstracao({ mensagem, aoVoltar, aoRecomecar }) {
             {status}
           </p>
         </div>
+
+        {copiaManual && (
+          <>
+            <label className="sr-only" htmlFor={`${id}-mensagem`}>
+              {t.demoMensagemRotulo}
+            </label>
+            <textarea
+              ref={refTexto}
+              id={`${id}-mensagem`}
+              className="gaveta__mensagem"
+              readOnly
+              rows={Math.min(16, mensagem.split('\n').length + 1)}
+              value={mensagem}
+            />
+          </>
+        )}
       </section>
 
       <footer className="gaveta__rodape">

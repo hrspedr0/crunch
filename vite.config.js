@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
-import { resolve } from 'node:path'
+import { readdir, rm } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { defineConfig } from 'vite'
 
@@ -32,8 +33,16 @@ function metadados() {
     },
     transformIndexHtml(html, { path }) {
       if (path !== '/index.html') return html
-      const { marca, seo } = menu
+      const { marca, seo, textos } = menu
       const meta = (attrs) => ({ tag: 'meta', attrs, injectTo: 'head' })
+      // Hero (LCP): o <img> só existe depois do JavaScript; o preload adianta o download.
+      // Mesmo media/srcset/sizes do <picture> do Hero.jsx, para baixar uma versão só.
+      const { desktop, mobile } = textos.hero.imagens
+      const preload = ({ srcset, sizes }, media) => ({
+        tag: 'link',
+        attrs: { rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: srcset, imagesizes: sizes, media, fetchpriority: 'high' },
+        injectTo: 'head',
+      })
       const og = (property, content) => meta({ property, content: String(content) })
       const tags = [
         { tag: 'title', children: seo.titulo, injectTo: 'head' },
@@ -46,6 +55,8 @@ function metadados() {
         meta({ name: 'twitter:card', content: 'summary_large_image' }),
         meta({ name: 'twitter:title', content: seo.titulo }),
         meta({ name: 'twitter:description', content: seo.descricao }),
+        preload(mobile, mobile.media),
+        preload(desktop, `not all and ${mobile.media}`),
       ]
       if (site) {
         const { src, largura, altura, alt } = seo.imagem
@@ -75,7 +86,25 @@ function metadados() {
   }
 }
 
+// Os JPG em public/ (capas, logos, hero) são só a fonte do `npm run webp`: ficam fora do deploy.
+// O og.jpg fica: é a prévia do link.
+function semOriginais() {
+  const PASTAS = ['capas', 'logos', 'hero']
+  return {
+    name: 'crunch-sem-originais',
+    apply: 'build',
+    async writeBundle({ dir }) {
+      for (const pasta of PASTAS) {
+        const caminho = join(dir, pasta)
+        const arquivos = await readdir(caminho).catch(() => [])
+        for (const arquivo of arquivos.filter((nome) => /\.jpe?g$/i.test(nome)))
+          await rm(join(caminho, arquivo))
+      }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), metadados()],
+  plugins: [react(), metadados(), semOriginais()],
 })

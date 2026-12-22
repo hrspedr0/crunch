@@ -469,6 +469,67 @@ textarea.campo__entrada {
   resize: vertical;
 }
 
+/* Prévia no estilo do WhatsApp: fundo da conversa e balão de mensagem enviada.
+   Cores e fonte do aplicativo (e não as da marca) só aqui dentro, para a prévia ser reconhecível.
+   Texto #111b21 no verde: 15,7:1; hora #54656f no verde: 5,5:1. */
+.whats {
+  --whats-fundo: #efeae2;
+  --whats-balao: #d9fdd3;
+  --whats-texto: #111b21;
+  --whats-hora: #54656f;
+  margin: 0;
+  padding: var(--esp-4) var(--esp-4) var(--esp-4) var(--esp-6);
+  border: var(--traco-fino) solid var(--nanquim);
+  border-radius: var(--raio);
+  background-color: var(--whats-fundo);
+}
+
+.whats__balao {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline-start: auto;
+  padding: 0.375rem 0.5rem 0.25rem 0.5625rem;
+  border-radius: 0.5rem 0 0.5rem 0.5rem;
+  background-color: var(--whats-balao);
+  box-shadow: 0 1px 0.5px rgb(11 20 26 / 0.13);
+  color: var(--whats-texto);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* Bico do balão, no canto de cima à direita. */
+.whats__balao::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -0.5rem;
+  border-top: 0.625rem solid var(--whats-balao);
+  border-right: 0.5rem solid transparent;
+}
+
+.whats__texto {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.whats__texto strong {
+  font-weight: 700;
+}
+
+.whats__hora {
+  margin-top: 0.125rem;
+  color: var(--whats-hora);
+  font-size: 0.75rem;
+  text-align: end;
+}
+
+.whats__visto {
+  color: #00699a; /* 5,4:1 no verde */
+  letter-spacing: -0.3em;
+}
+
 .gaveta__copiar {
   display: flex;
   flex-wrap: wrap;

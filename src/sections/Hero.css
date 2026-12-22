@@ -2,7 +2,7 @@
    sobre a noite do tema noir com chuva em hachura. Tudo dentro do quadro é medido
    em cqi (largura do quadro), então logo e textos acompanham a imagem e ficam
    sempre sobre o céu, em qualquer largura.
-   Duas composições, com a mesma consulta do <source> em Hero.jsx:
+   Duas composições, com a mesma consulta do <source> do Hero.jsx (`mobile.media` no menu.js):
    - retrato estreito: imagem vertical, texto no terço de cima;
    - o resto: imagem horizontal, texto no canto superior esquerdo. */
 
